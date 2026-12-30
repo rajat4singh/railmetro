@@ -33,7 +33,7 @@ const AllPossibleRoutes: React.FC<AllPossibleRoutesProps> = ({
   initialStations
 }) => {
   const hasServerData = Array.isArray(initialStations);
-  const [stations, setStations] = useState<Station[]>((initialStations ?? []).filter(s => s.id !== sourceStationId));
+  const [stations, setStations] = useState<Station[]>((initialStations ?? []).filter(s => s.id !== sourceStationId && s.name.toLowerCase() !== sourceStationName.toLowerCase()));
   const [loading, setLoading] = useState(!hasServerData);
   const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<TabType>('alphabetical');
@@ -61,7 +61,7 @@ const AllPossibleRoutes: React.FC<AllPossibleRoutesProps> = ({
               name: station.name || id,
               lines: Array.isArray(station.lines) ? station.lines : []
             }))
-            .filter(station => station.name && station.id !== sourceStationId)
+            .filter(station => station.name && station.id !== sourceStationId && station.name.toLowerCase() !== sourceStationName.toLowerCase())
             .sort((a, b) => a.name.localeCompare(b.name));
           
           setStations(stationList);
@@ -112,7 +112,7 @@ const AllPossibleRoutes: React.FC<AllPossibleRoutesProps> = ({
 
   // Helper function to get filtered stations based on active tab
   const getFilteredStations = (): Station[] => {
-    const base = stations.filter(s => s.id !== sourceStationId);
+    const base = stations.filter(s => s.id !== sourceStationId && s.name.toLowerCase() !== sourceStationName.toLowerCase());
     switch (activeTab) {
       case 'alphabetical':
         return [...base].sort((a, b) => a.name.localeCompare(b.name));
@@ -129,7 +129,7 @@ const AllPossibleRoutes: React.FC<AllPossibleRoutesProps> = ({
 
   // Helper function to get filtered stations for destination routes
   const getFilteredDestStations = (): Station[] => {
-    const base = stations.filter(s => s.id !== destinationStationId);
+    const base = stations.filter(s => s.id !== destinationStationId && s.name.toLowerCase() !== destinationStationName.toLowerCase());
     switch (activeDestTab) {
       case 'alphabetical':
         return [...base].sort((a, b) => a.name.localeCompare(b.name));
@@ -231,7 +231,7 @@ const AllPossibleRoutes: React.FC<AllPossibleRoutesProps> = ({
             // Group by line for by-line tab
             <div className="space-y-6">
               {getUniqueLines().map((line) => {
-                const lineStations = stations.filter(station => station.lines.includes(line) && station.id !== sourceStationId);
+                const lineStations = stations.filter(station => station.lines.includes(line) && station.id !== sourceStationId && station.name.toLowerCase() !== sourceStationName.toLowerCase());
                 return (
                   <div key={line} className="border border-gray-200 rounded-lg p-4">
                     <h3 className="font-semibold text-gray-800 mb-3 flex items-center">
