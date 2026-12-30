@@ -33,7 +33,7 @@ const AllPossibleRoutes: React.FC<AllPossibleRoutesProps> = ({
   initialStations
 }) => {
   const hasServerData = Array.isArray(initialStations);
-  const [stations, setStations] = useState<Station[]>(initialStations ?? []);
+  const [stations, setStations] = useState<Station[]>((initialStations ?? []).filter(s => s.id !== sourceStationId));
   const [loading, setLoading] = useState(!hasServerData);
   const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<TabType>('alphabetical');
@@ -112,33 +112,35 @@ const AllPossibleRoutes: React.FC<AllPossibleRoutesProps> = ({
 
   // Helper function to get filtered stations based on active tab
   const getFilteredStations = (): Station[] => {
+    const base = stations.filter(s => s.id !== sourceStationId);
     switch (activeTab) {
       case 'alphabetical':
-        return [...stations].sort((a, b) => a.name.localeCompare(b.name));
+        return [...base].sort((a, b) => a.name.localeCompare(b.name));
       case 'by-line':
-        return [...stations].sort((a, b) => {
+        return [...base].sort((a, b) => {
           const aLines = a.lines.join(', ');
           const bLines = b.lines.join(', ');
           return aLines.localeCompare(bLines);
         });
       default:
-        return [...stations].sort((a, b) => a.name.localeCompare(b.name));
+        return [...base].sort((a, b) => a.name.localeCompare(b.name));
     }
   };
 
   // Helper function to get filtered stations for destination routes
   const getFilteredDestStations = (): Station[] => {
+    const base = stations.filter(s => s.id !== destinationStationId);
     switch (activeDestTab) {
       case 'alphabetical':
-        return [...stations].sort((a, b) => a.name.localeCompare(b.name));
+        return [...base].sort((a, b) => a.name.localeCompare(b.name));
       case 'by-line':
-        return [...stations].sort((a, b) => {
+        return [...base].sort((a, b) => {
           const aLines = a.lines.join(', ');
           const bLines = b.lines.join(', ');
           return aLines.localeCompare(bLines);
         });
       default:
-        return [...stations].sort((a, b) => a.name.localeCompare(b.name));
+        return [...base].sort((a, b) => a.name.localeCompare(b.name));
     }
   };
 
@@ -229,7 +231,7 @@ const AllPossibleRoutes: React.FC<AllPossibleRoutesProps> = ({
             // Group by line for by-line tab
             <div className="space-y-6">
               {getUniqueLines().map((line) => {
-                const lineStations = stations.filter(station => station.lines.includes(line));
+                const lineStations = stations.filter(station => station.lines.includes(line) && station.id !== sourceStationId);
                 return (
                   <div key={line} className="border border-gray-200 rounded-lg p-4">
                     <h3 className="font-semibold text-gray-800 mb-3 flex items-center">
