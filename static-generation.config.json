@@ -1,0 +1,17 @@
+{
+  "priorityMetros": [
+    "delhi",
+    "mumbai",
+    "bangalore",
+    "chennai",
+    "kolkata"
+  ],
+  "maxRoutesPerMetro": 5,
+  "popularRoutePatterns": [
+    "airport",
+    "railway-station",
+    "city-center"
+  ],
+  "revalidate": 3600,
+  "fallback": "blocking"
+}

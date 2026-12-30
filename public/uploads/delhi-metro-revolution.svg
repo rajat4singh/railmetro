@@ -1,0 +1,89 @@
+<svg width="800" height="400" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="delhiSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF7F50;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FFB347;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFF8DC;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="metroRed" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#DC2626;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#EF4444;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="metroBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#1E40AF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3B82F6;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Sky background -->
+  <rect width="800" height="400" fill="url(#delhiSky)"/>
+  
+  <!-- Delhi landmarks silhouette -->
+  <polygon points="100,300 120,250 140,300" fill="#4B5563"/>
+  <rect x="200" y="280" width="40" height="120" fill="#4B5563"/>
+  <polygon points="200,280 220,260 240,280" fill="#4B5563"/>
+  <rect x="300" y="270" width="50" height="130" fill="#4B5563"/>
+  <circle cx="325" cy="270" r="15" fill="#4B5563"/>
+  
+  <!-- India Gate inspired structure -->
+  <rect x="450" y="250" width="100" height="150" fill="#6B7280"/>
+  <rect x="470" y="270" width="60" height="130" fill="none" stroke="#4B5563" stroke-width="8"/>
+  <rect x="485" y="285" width="30" height="115" fill="none"/>
+  
+  <!-- Metro network map overlay -->
+  <g opacity="0.8">
+    <!-- Red Line -->
+    <line x1="50" y1="200" x2="750" y2="200" stroke="url(#metroRed)" stroke-width="8"/>
+    <circle cx="150" cy="200" r="6" fill="#DC2626"/>
+    <circle cx="300" cy="200" r="6" fill="#DC2626"/>
+    <circle cx="450" cy="200" r="6" fill="#DC2626"/>
+    <circle cx="600" cy="200" r="6" fill="#DC2626"/>
+    
+    <!-- Blue Line -->
+    <line x1="400" y1="50" x2="400" y2="350" stroke="url(#metroBlue)" stroke-width="8"/>
+    <circle cx="400" cy="100" r="6" fill="#1E40AF"/>
+    <circle cx="400" cy="200" r="8" fill="#7C3AED"/> <!-- Interchange -->
+    <circle cx="400" cy="300" r="6" fill="#1E40AF"/>
+    
+    <!-- Green Line -->
+    <line x1="100" y1="150" x2="500" y2="250" stroke="#10B981" stroke-width="6"/>
+    <circle cx="200" cy="175" r="5" fill="#10B981"/>
+    <circle cx="350" cy="212" r="5" fill="#10B981"/>
+    
+    <!-- Yellow Line -->
+    <line x1="200" y1="100" x2="600" y2="300" stroke="#F59E0B" stroke-width="6"/>
+    <circle cx="300" cy="150" r="5" fill="#F59E0B"/>
+    <circle cx="500" cy="250" r="5" fill="#F59E0B"/>
+  </g>
+  
+  <!-- Modern metro train -->
+  <rect x="150" y="180" width="200" height="20" rx="10" fill="#E5E7EB"/>
+  <rect x="160" y="185" width="15" height="10" rx="1" fill="#374151"/>
+  <rect x="180" y="185" width="15" height="10" rx="1" fill="#374151"/>
+  <rect x="200" y="185" width="15" height="10" rx="1" fill="#374151"/>
+  <rect x="220" y="185" width="15" height="10" rx="1" fill="#374151"/>
+  <rect x="240" y="185" width="15" height="10" rx="1" fill="#374151"/>
+  <rect x="260" y="185" width="15" height="10" rx="1" fill="#374151"/>
+  <rect x="280" y="185" width="15" height="10" rx="1" fill="#374151"/>
+  <rect x="300" y="185" width="15" height="10" rx="1" fill="#374151"/>
+  <rect x="320" y="185" width="15" height="10" rx="1" fill="#374151"/>
+  
+  <!-- Delhi Metro logo inspired element -->
+  <circle cx="700" cy="100" r="30" fill="#DC2626"/>
+  <circle cx="700" cy="100" r="20" fill="#FFFFFF"/>
+  <text x="700" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#DC2626">M</text>
+  
+  <!-- Progress indicators -->
+  <rect x="50" y="350" width="100" height="10" fill="#E5E7EB" rx="5"/>
+  <rect x="50" y="350" width="80" height="10" fill="#10B981" rx="5"/>
+  <text x="100" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#374151">Network Growth</text>
+  
+  <rect x="200" y="350" width="100" height="10" fill="#E5E7EB" rx="5"/>
+  <rect x="200" y="350" width="90" height="10" fill="#3B82F6" rx="5"/>
+  <text x="250" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#374151">Ridership</text>
+  
+  <!-- Title -->
+  <text x="400" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#1F2937">
+    Delhi Metro Revolution
+  </text>
+</svg>

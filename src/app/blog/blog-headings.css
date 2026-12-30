@@ -1,0 +1,76 @@
+/* Blog Heading Styles - Override all other styles */
+.blog-content h1 {
+  font-size: 2.25rem !important;
+  font-weight: 700 !important;
+  color: #111827 !important;
+  margin-bottom: 1.5rem !important;
+  margin-top: 2rem !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.025em !important;
+  border-bottom: 3px solid #e5e7eb !important;
+  padding-bottom: 0.5rem !important;
+}
+
+.blog-content h2 {
+  font-size: 1.875rem !important;
+  font-weight: 700 !important;
+  color: #111827 !important;
+  margin-bottom: 1.25rem !important;
+  margin-top: 2rem !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.025em !important;
+  border-bottom: 2px solid #f3f4f6 !important;
+  padding-bottom: 0.375rem !important;
+}
+
+.blog-content h3 {
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+  color: #111827 !important;
+  margin-bottom: 1rem !important;
+  margin-top: 1.5rem !important;
+  line-height: 1.25 !important;
+  position: relative !important;
+  padding-left: 1rem !important;
+}
+
+.blog-content h3::before {
+  content: '' !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 4px !important;
+  height: 1.5rem !important;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8) !important;
+  border-radius: 2px !important;
+}
+
+.blog-content h4 {
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  color: #111827 !important;
+  margin-bottom: 0.75rem !important;
+  margin-top: 1.25rem !important;
+  line-height: 1.375 !important;
+}
+
+.blog-content h5 {
+  font-size: 1.125rem !important;
+  font-weight: 600 !important;
+  color: #111827 !important;
+  margin-bottom: 0.5rem !important;
+  margin-top: 1rem !important;
+  line-height: 1.375 !important;
+}
+
+.blog-content h6 {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  color: #111827 !important;
+  margin-bottom: 0.5rem !important;
+  margin-top: 1rem !important;
+  line-height: 1.375 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}

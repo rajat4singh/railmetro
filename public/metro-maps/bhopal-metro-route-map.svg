@@ -1,0 +1,116 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1200" height="800" fill="#f8fafc"/>
+  
+  <!-- Title -->
+  <text x="600" y="50" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="#1f2937">Bhopal Metro Route Map</text>
+  <text x="600" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#6b7280">Bhoj Metro - City of Lakes</text>
+  
+  <!-- Orange Line -->
+  <g id="orange-line">
+    <!-- Line path -->
+    <path d="M 150 200 L 1050 200 L 1050 600" stroke="#FF8C00" stroke-width="8" fill="none" stroke-linecap="round"/>
+    
+    <!-- Stations on Orange Line -->
+    <g id="orange-stations">
+      <!-- Karond Circle -->
+      <circle cx="150" cy="200" r="8" fill="#FF8C00"/>
+      <text x="150" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1f2937">Karond Circle</text>
+      
+      <!-- Krishi Upaj Mandi -->
+      <circle cx="250" cy="200" r="6" fill="#FF8C00"/>
+      <text x="250" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1f2937">Krishi Upaj Mandi</text>
+      
+      <!-- DIG Bungalow -->
+      <circle cx="350" cy="200" r="6" fill="#FF8C00"/>
+      <text x="350" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1f2937">DIG Bungalow</text>
+      
+      <!-- Sindhi Colony -->
+      <circle cx="450" cy="200" r="6" fill="#FF8C00"/>
+      <text x="450" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1f2937">Sindhi Colony</text>
+      
+      <!-- Nadra Bus Stand -->
+      <circle cx="550" cy="200" r="6" fill="#FF8C00"/>
+      <text x="550" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1f2937">Nadra Bus Stand</text>
+      
+      <!-- Bhopal Railway Station -->
+      <circle cx="650" cy="200" r="8" fill="#FF8C00"/>
+      <text x="650" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1f2937">Bhopal Railway</text>
+      <text x="650" y="192" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1f2937">Station</text>
+      
+      <!-- Aishbagh -->
+      <circle cx="750" cy="200" r="6" fill="#FF8C00"/>
+      <text x="750" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1f2937">Aishbagh</text>
+      
+      <!-- Pul Bogda (Interchange) -->
+      <circle cx="850" cy="200" r="10" fill="#FF8C00" stroke="#2563eb" stroke-width="3"/>
+      <text x="850" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1f2937" font-weight="bold">Pul Bogda</text>
+      <text x="850" y="192" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#dc2626">(Interchange)</text>
+      
+      <!-- Subhash Nagar -->
+      <circle cx="950" cy="200" r="6" fill="#FF8C00"/>
+      <text x="950" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1f2937">Subhash Nagar</text>
+      
+      <!-- Kendriya Vidyalaya -->
+      <circle cx="1050" cy="250" r="6" fill="#FF8C00"/>
+      <text x="1070" y="250" text-anchor="start" font-family="Arial, sans-serif" font-size="10" fill="#1f2937">Kendriya Vidyalaya</text>
+      
+      <!-- Board Office Square -->
+      <circle cx="1050" cy="300" r="6" fill="#FF8C00"/>
+      <text x="1070" y="300" text-anchor="start" font-family="Arial, sans-serif" font-size="10" fill="#1f2937">Board Office Square</text>
+      
+      <!-- MP Nagar -->
+      <circle cx="1050" cy="350" r="8" fill="#FF8C00"/>
+      <text x="1070" y="350" text-anchor="start" font-family="Arial, sans-serif" font-size="12" fill="#1f2937">MP Nagar</text>
+      
+      <!-- Rani Kamalapati -->
+      <circle cx="1050" cy="400" r="8" fill="#FF8C00"/>
+      <text x="1070" y="400" text-anchor="start" font-family="Arial, sans-serif" font-size="12" fill="#1f2937">Rani Kamalapati</text>
+      <text x="1070" y="412" text-anchor="start" font-family="Arial, sans-serif" font-size="12" fill="#1f2937">Railway Station</text>
+      
+      <!-- Alka Puri -->
+      <circle cx="1050" cy="450" r="6" fill="#FF8C00"/>
+      <text x="1070" y="450" text-anchor="start" font-family="Arial, sans-serif" font-size="10" fill="#1f2937">Alka Puri</text>
+      
+      <!-- DRM Office -->
+      <circle cx="1050" cy="500" r="6" fill="#FF8C00"/>
+      <text x="1070" y="500" text-anchor="start" font-family="Arial, sans-serif" font-size="10" fill="#1f2937">DRM Office</text>
+      
+      <!-- AIIMS -->
+      <circle cx="1050" cy="600" r="8" fill="#FF8C00"/>
+      <text x="1070" y="600" text-anchor="start" font-family="Arial, sans-serif" font-size="12" fill="#1f2937">AIIMS</text>
+    </g>
+  </g>
+  
+  <!-- Blue Line (Future) -->
+  <g id="blue-line">
+    <!-- Line path -->
+    <path d="M 600 300 L 850 200" stroke="#2563eb" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="10,5"/>
+    <text x="700" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#2563eb">Blue Line (Future)</text>
+  </g>
+  
+  <!-- Legend -->
+  <g id="legend">
+    <rect x="50" y="650" width="300" height="120" fill="white" stroke="#e5e7eb" stroke-width="1" rx="8"/>
+    <text x="200" y="675" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1f2937">Legend</text>
+    
+    <!-- Orange Line Legend -->
+    <line x1="70" y1="695" x2="100" y2="695" stroke="#FF8C00" stroke-width="6"/>
+    <text x="110" y="700" font-family="Arial, sans-serif" font-size="12" fill="#1f2937">Orange Line (Operational)</text>
+    
+    <!-- Blue Line Legend -->
+    <line x1="70" y1="715" x2="100" y2="715" stroke="#2563eb" stroke-width="4" stroke-dasharray="5,3"/>
+    <text x="110" y="720" font-family="Arial, sans-serif" font-size="12" fill="#1f2937">Blue Line (Future)</text>
+    
+    <!-- Interchange Legend -->
+    <circle cx="85" cy="735" r="6" fill="#FF8C00" stroke="#2563eb" stroke-width="2"/>
+    <text x="110" y="740" font-family="Arial, sans-serif" font-size="12" fill="#1f2937">Interchange Station</text>
+    
+    <!-- Terminal Legend -->
+    <circle cx="85" cy="755" r="6" fill="#FF8C00"/>
+    <text x="110" y="760" font-family="Arial, sans-serif" font-size="12" fill="#1f2937">Terminal Station</text>
+  </g>
+  
+  <!-- Footer -->
+  <text x="600" y="780" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#6b7280">© 2024 Bhopal Metro Rail Corporation | Not to scale</text>
+</svg>

@@ -1,0 +1,2770 @@
+
+
+
+<style>
+            /* style.css */
+            @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap'); :root {
+                --metro-blue: #0033a0;
+                --metro-red: #e41e26;
+                --text-color: #333;
+                --light-text: #555;
+                --bg-color: #f4f7fc;
+                --container-bg: #fff;
+                --border-color: #ccc;
+                --focus-ring: rgba(0, 86, 179, 0.15);
+                --result-bg: #eef3fe;
+                --result-border: #d6e4ff;
+                --ad-bg: #f0f0f0;
+                --footer-text-light: #e9ecef;
+                --error-bg: #ffebee;
+                --error-border: #e41e26;
+                --form-wrapper-bg: #e9ecef;
+                --footer-bg-dark: #212529;
+            }
+
+            html {
+                height: 100%;
+            }
+
+            body {
+                font-family: 'Poppins', sans-serif, Arial, sans-serif;
+                margin: 0;
+                padding: 0;
+                background-color: var(--bg-color);
+                color: var(--text-color);
+                line-height: 1.6;
+                -webkit-text-size-adjust: 100%;
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+            }
+
+            .wrapper {
+                flex: 1 0 auto;
+            }
+
+            .container {
+                max-width: 900px;
+                width: 100%;
+                margin: 0 auto;
+                background-color: var(--container-bg);
+                padding: 15px;
+                border-radius: 0;
+                box-shadow: none;
+                box-sizing: border-box;
+            }
+
+            h2 {
+                color: var(--metro-blue);
+                text-align: center;
+                margin-bottom: 10px;
+                font-weight: 600;
+                font-size: 1.7em;
+                margin-top: 15px;
+            }
+
+            .description {
+                text-align: center;
+                margin-top: 0;
+                margin-bottom: 20px;
+                font-size: 0.9em;
+                color: var(--light-text);
+            }
+
+            .form-wrapper {
+                background-color: var(--form-wrapper-bg);
+                padding: 15px;
+                border-radius: 8px;
+                margin-bottom: 25px;
+                border: 1px solid #dee2e6;
+            }
+
+            .form-row {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+                margin-bottom: 15px;
+            }
+
+            .form-group {
+                margin-bottom: 0;
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+            }
+
+            label {
+                margin-bottom: 5px;
+                font-weight: 500;
+                color: var(--light-text);
+                font-size: 0.9em;
+            }
+
+            select {
+                padding: 10px 12px;
+                border: 1px solid var(--border-color);
+                border-radius: 6px;
+                font-size: 1rem;
+                background-color: var(--container-bg);
+                cursor: pointer;
+                appearance: none;
+                background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23007CB2%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E');
+                background-repeat: no-repeat;
+                background-position: right 15px center;
+                background-size: 10px auto;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            select:focus {
+                outline: none;
+                border-color: var(--metro-blue);
+                box-shadow: 0 0 0 3px var(--focus-ring);
+            }
+
+            .form-wrapper button {
+                padding: 12px 20px;
+                background-color: var(--metro-blue);
+                color: white;
+                border: none;
+                border-radius: 6px;
+                font-size: 1.05rem;
+                cursor: pointer;
+                transition: background-color 0.3s ease, transform 0.1s ease;
+                display: block;
+                width: 100%;
+                max-width: 250px;
+                margin: 10px auto 0 auto;
+                font-weight: 500;
+                box-sizing: border-box;
+            }
+
+            .form-wrapper button:hover {
+                background-color: #00227a;
+            }
+
+            .form-wrapper button:active {
+                transform: scale(0.98);
+            }
+
+            #result {
+                margin-top: 25px;
+                padding: 15px;
+                background-color: var(--result-bg);
+                border-left: 5px solid var(--metro-blue);
+                border-radius: 8px;
+                display: none;
+                animation: fadeIn 0.5s ease-in-out;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(10px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            #result h2 {
+                margin-top: 0;
+                color: var(--metro-blue);
+                border-bottom: 1px solid var(--result-border);
+                padding-bottom: 8px;
+                margin-bottom: 15px;
+                font-size: 1.3em;
+            }
+
+            #route-summary {
+                font-size: 0.95em;
+            }
+
+            #route-summary h3 {
+                font-size: 1.1em;
+                color: var(--metro-blue);
+                margin-top: 20px;
+                margin-bottom: 10px;
+            }
+
+            #route-summary p {
+                margin-bottom: 8px;
+                color: var(--text-color);
+            }
+
+            #route-summary p strong {
+                color: var(--metro-blue);
+                font-weight: 500;
+                margin-right: 5px;
+            }
+
+            #route-summary span.approx {
+                font-size: 0.9em;
+                font-style: italic;
+                color: var(--light-text);
+                margin-left: 3px;
+            }
+
+            #route-summary .route-header {
+                font-size: 1.2em;
+                font-weight: 600;
+                text-align: center;
+                margin-bottom: 15px;
+                color: var(--metro-red);
+            }
+
+            #route-summary ul {
+                list-style: decimal;
+                padding-left: 25px;
+                margin-top: 10px;
+            }
+
+            #route-summary li {
+                margin-bottom: 10px;
+                padding-left: 5px;
+            }
+
+            #route-summary .platform-note {
+                font-style: italic;
+                color: var(--light-text);
+                font-size: 0.85em;
+                margin-top: 15px;
+                text-align: center;
+            }
+
+            #route-summary .disclaimer {
+                font-size: 0.85em;
+                color: var(--metro-red);
+                margin-top: 15px;
+                border-top: 1px dashed #ffcdd2;
+                padding-top: 10px;
+                font-weight: 500;
+            }
+
+            #visualRouteContainer {
+                margin-top: 30px;
+                padding: 0;
+                border: 1px solid #e0e0e0;
+                border-radius: 8px;
+                background-color: var(--container-bg);
+                overflow-x: auto;
+                overflow-y: hidden;
+                position: relative;
+                min-height: 150px;
+                box-sizing: border-box;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            #visualRouteContainer h3 {
+                padding: 15px 15px 10px 15px;
+                margin: 0;
+                color: var(--metro-blue);
+                font-size: 1.2em;
+                border-bottom: 1px solid var(--result-border);
+                background-color: var(--container-bg);
+            }
+
+            .route-line-visual {
+                display: inline-flex;
+                align-items: flex-start;
+                position: relative;
+                height: 100px;
+                padding: 20px 15px 10px 15px;
+                box-sizing: border-box;
+                min-width: 100%;
+            }
+
+            .station-node {
+                display: inline-flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                margin: 0 10px;
+                position: relative;
+                z-index: 2;
+                min-width: 60px;
+            }
+
+            .node-circle {
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                background-color: #ccc;
+                border: 2px solid white;
+                box-shadow: 0 0 0 2px #ccc;
+                margin-bottom: 8px;
+                position: relative;
+                z-index: 2;
+                flex-shrink: 0;
+            }
+
+            .station-name {
+                font-size: 0.75em;
+                white-space: normal;
+                max-width: 70px;
+                line-height: 1.2;
+                font-weight: 400;
+                color: #555;
+                word-wrap: break-word;
+            }
+
+            .station-node.line-Red .node-circle {
+                background-color: #e41e26;
+                box-shadow: 0 0 0 2px #e41e26;
+            }
+
+            .station-node.line-Yellow .node-circle {
+                background-color: #ffd700;
+                box-shadow: 0 0 0 2px #ffd700;
+            }
+
+            .station-node.line-Blue .node-circle {
+                background-color: #0033a0;
+                box-shadow: 0 0 0 2px #0033a0;
+            }
+
+            .station-node.line-Green .node-circle {
+                background-color: #008000;
+                box-shadow: 0 0 0 2px #008000;
+            }
+
+            .station-node.line-Violet .node-circle {
+                background-color: #8a2be2;
+                box-shadow: 0 0 0 2px #8a2be2;
+            }
+
+            .station-node.line-Pink .node-circle {
+                background-color: #ff69b4;
+                box-shadow: 0 0 0 2px #ff69b4;
+            }
+
+            .station-node.line-Magenta .node-circle {
+                background-color: #ff00ff;
+                box-shadow: 0 0 0 2px #ff00ff;
+            }
+
+            .station-node.line-Grey .node-circle {
+                background-color: #808080;
+                box-shadow: 0 0 0 2px #808080;
+            }
+
+            .station-node.line-AirportExpress .node-circle {
+                background-color: #ffa500;
+                box-shadow: 0 0 0 2px #ffa500;
+            }
+
+            .station-node.line-Aqua .node-circle {
+                background-color: #00ffff;
+                box-shadow: 0 0 0 2px #00ffff;
+            }
+
+            .station-node.line-Rapid .node-circle {
+                background-color: #00aae4;
+                box-shadow: 0 0 0 2px #00aae4;
+            }
+
+            .station-node.line-Walk .node-circle {
+                background-color: #757575;
+                box-shadow: 0 0 0 2px #757575;
+            }
+
+            .station-node.interchange .node-circle {
+                transform: scale(1.5);
+                background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"%23ffffff\"><path d=\"M16.01 11H4v2h12.01v3L20 12l-3.99-4v3zM8 19h12v-2H8v-3l-4 4 4 4v-3z\"/></svg>');
+                background-size: 65%;
+                background-repeat: no-repeat;
+                background-position: center;
+                background-color: #ffa500 !important;
+                box-shadow: 0 0 0 2px #ffa500 !important;
+            }
+
+            .station-node.interchange .station-name {
+                font-weight: 600;
+                color: #cc8400;
+                margin-top: 2px;
+            }
+
+            .interchange-text {
+                font-size: 0.7em;
+                color: #ffa500;
+                font-weight: bold;
+                display: block;
+                margin-top: -5px;
+            }
+
+            .walk-segment {
+                display: inline-flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                margin: 0 15px;
+                position: relative;
+                z-index: 2;
+                min-width: 80px;
+            }
+
+            .walk-segment .walk-icon {
+                font-size: 1.8em;
+                color: #757575;
+                margin-bottom: 5px;
+            }
+
+            .walk-segment .walk-text {
+                font-size: 0.75em;
+                white-space: normal;
+                max-width: 70px;
+                line-height: 1.2;
+                font-weight: 500;
+                color: #757575;
+            }
+
+            .line-segment {
+                position: absolute;
+                height: 5px;
+                background-color: #ccc;
+                top: 30px;
+                transform: translateY(-50%);
+                z-index: 1;
+                border-radius: 3px;
+            }
+
+            .line-segment.line-Red {
+                background-color: #e41e26;
+            }
+
+            .line-segment.line-Yellow {
+                background-color: #ffd700;
+            }
+
+            .line-segment.line-Blue {
+                background-color: #0033a0;
+            }
+
+            .line-segment.line-Green {
+                background-color: #008000;
+            }
+
+            .line-segment.line-Violet {
+                background-color: #8a2be2;
+            }
+
+            .line-segment.line-Pink {
+                background-color: #ff69b4;
+            }
+
+            .line-segment.line-Magenta {
+                background-color: #ff00ff;
+            }
+
+            .line-segment.line-Grey {
+                background-color: #808080;
+            }
+
+            .line-segment.line-AirportExpress {
+                background-color: #ffa500;
+            }
+
+            .line-segment.line-Aqua {
+                background-color: #00ffff;
+            }
+
+            .line-segment.line-Rapid {
+                background-color: #00aae4;
+            }
+
+            .line-segment.line-Walk {
+                background: repeating-linear-gradient(90deg, #aaa, #aaa 4px, transparent 4px, transparent 8px);
+                height: 3px;
+                top: 40px;
+            }
+
+            .error {
+                color: var(--error-border);
+                font-weight: 500;
+                margin-top: 15px;
+                text-align: center;
+                padding: 8px;
+                background-color: var(--error-bg);
+                border: 1px solid var(--error-border);
+                border-radius: 5px;
+                display: none;
+            }
+
+        
+
+           
+           
+        </style>
+
+
+
+
+
+
+
+<div class="wrapper">
+        <div class="container">
+
+            <h2>Delhi Metro Route Finder</h2>
+            
+            <div class="form-wrapper">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sourceStation">Source Station:</label>
+                        <select id="sourceStation" name="sourceStation"><option value="">-- Select Station --</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="destinationStation">Destination Station:</label>
+                        <select id="destinationStation" name="destinationStation"><option value="">-- Select Station --</option></select>
+                    </div>
+                </div>
+                <button id="findRouteBtn">Find Route</button>
+            </div>
+
+            <div id="error-message" class="error"></div>
+
+            <div id="result">
+                <h2>Journey Details</h2>
+                <div id="route-summary"></div>
+                <div id="visualRouteContainer" style="display: none;">
+                    <h3>Visual Route:</h3>
+                    <div class="route-line-visual"></div>
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+            // --- SCRIPT (LOGIC IS UNCHANGED) ---
+            const metroData = {
+                stations: {
+                    "shaheedsthal": {
+                        name: "Shaheed Sthal (New Bus Adda)",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "hindonriver": {
+                        name: "Hindon River",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "arthala": {
+                        name: "Arthala",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "mohan_nagar": {
+                        name: "Mohan Nagar",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "shyam_park": {
+                        name: "Shyam Park",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "major_mohinder_singh_nagar": {
+                        name: "Major Mohit Sharma Rajendra Nagar",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "raj_bagh": {
+                        name: "Raj Bagh",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "shaheed_nagar": {
+                        name: "Shaheed Nagar",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "dilshadgarden": {
+                        name: "Dilshad Garden",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "jhilmil": {
+                        name: "Jhilmil",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "mansarovar_park": {
+                        name: "Mansarovar Park",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "shahdara": {
+                        name: "Shahdara",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "welcome": {
+                        name: "Welcome",
+                        lines: ["Red", "Pink"],
+                        isDMRC: true
+                    },
+                    "seelampur": {
+                        name: "Seelampur",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "shastri_park": {
+                        name: "Shastri Park",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "kashmeregate": {
+                        name: "Kashmere Gate",
+                        lines: ["Red", "Yellow", "Violet"],
+                        isDMRC: true
+                    },
+                    "tis_hazari": {
+                        name: "Tis Hazari",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "pul_bangash": {
+                        name: "Pul Bangash",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "pratap_nagar": {
+                        name: "Pratap Nagar",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "shastri_nagar": {
+                        name: "Shastri Nagar",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "inderlok": {
+                        name: "Inderlok",
+                        lines: ["Red", "Green"],
+                        isDMRC: true
+                    },
+                    "kanhaiya_nagar": {
+                        name: "Kanhaiya Nagar",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "keshav_puram": {
+                        name: "Keshav Puram",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "netaji_subhash_place": {
+                        name: "Netaji Subhash Place",
+                        lines: ["Red", "Pink"],
+                        isDMRC: true
+                    },
+                    "kohat_enclave": {
+                        name: "Kohat Enclave",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "pitampura": {
+                        name: "Pitam Pura",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "rohini_east": {
+                        name: "Rohini East",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "rohini_west": {
+                        name: "Rohini West",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "rithala": {
+                        name: "Rithala",
+                        lines: ["Red"],
+                        isDMRC: true
+                    },
+                    "samaypurbadli": {
+                        name: "Samaypur Badli",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "rohini_sector_18_19": {
+                        name: "Rohini Sector 18, 19",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "haiderpurbadlimor": {
+                        name: "Haiderpur Badli Mor",
+                        lines: ["Yellow", "Magenta"],
+                        isDMRC: true
+                    },
+                    "jahangirpuri": {
+                        name: "Jahangirpuri",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "adarshnagar": {
+                        name: "Adarsh Nagar",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "azadpur": {
+                        name: "Azadpur",
+                        lines: ["Yellow", "Pink", "Magenta"],
+                        isDMRC: true
+                    },
+                    "modeltown": {
+                        name: "Model Town",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "gurutegbahadurnagar": {
+                        name: "GTB Nagar",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "vishwavidayalaya": {
+                        name: "Vishwavidyalaya",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "vidhan_sabha": {
+                        name: "Vidhan Sabha",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "civil_lines": {
+                        name: "Civil Lines",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "chandni_chowk": {
+                        name: "Chandni Chowk",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "chawri_bazar": {
+                        name: "Chawri Bazar",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "newdelhi": {
+                        name: "New Delhi",
+                        lines: ["Yellow", "AirportExpress"],
+                        isDMRC: true
+                    },
+                    "rajivchowk": {
+                        name: "Rajiv Chowk",
+                        lines: ["Yellow", "Blue"],
+                        isDMRC: true
+                    },
+                    "patelchowk": {
+                        name: "Patel Chowk",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "central_secretariat": {
+                        name: "Central Secretariat",
+                        lines: ["Yellow", "Violet"],
+                        isDMRC: true
+                    },
+                    "udyog_bhawan": {
+                        name: "Udyog Bhawan",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "lok_kalyan_marg": {
+                        name: "Lok Kalyan Marg",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "jor_bagh": {
+                        name: "Jor Bagh",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "dilli_haat_ina": {
+                        name: "Dilli Haat - INA",
+                        lines: ["Yellow", "Pink"],
+                        isDMRC: true
+                    },
+                    "aiims": {
+                        name: "AIIMS",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "green_park": {
+                        name: "Green Park",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "hauz_khas": {
+                        name: "Hauz Khas",
+                        lines: ["Yellow", "Magenta"],
+                        isDMRC: true
+                    },
+                    "malviya_nagar": {
+                        name: "Malviya Nagar",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "saket": {
+                        name: "Saket",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "qutab_minar": {
+                        name: "Qutab Minar",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "chhattarpur": {
+                        name: "Chhattarpur",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "sultanpur": {
+                        name: "Sultanpur",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "ghitorni": {
+                        name: "Ghitorni",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "arjangarh": {
+                        name: "Arjan Garh",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "guru_dronacharya": {
+                        name: "Guru Dronacharya",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "sikandarpur": {
+                        name: "Sikandarpur",
+                        lines: ["Yellow", "Rapid"],
+                        isDMRC: true
+                    },
+                    "mg_road": {
+                        name: "MG Road",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "iffco_chowk": {
+                        name: "IFFCO Chowk",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "millennium_city_centre_gurugram": {
+                        name: "Millennium City Centre Gurugram",
+                        lines: ["Yellow"],
+                        isDMRC: true
+                    },
+                    "noida_electronic_city": {
+                        name: "Noida Electronic City",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "noida_sector_62": {
+                        name: "Noida Sector 62",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "noida_sector_59": {
+                        name: "Noida Sector 59",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "noida_sector_61": {
+                        name: "Noida Sector 61",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "noida_sector_52": {
+                        name: "Noida Sector 52",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "noida_city_centre": {
+                        name: "Noida City Centre",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "golf_course": {
+                        name: "Golf Course",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "botanical_garden": {
+                        name: "Botanical Garden",
+                        lines: ["Blue", "Magenta"],
+                        isDMRC: true
+                    },
+                    "noida_sector_18": {
+                        name: "Noida Sector 18",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "noida_sector_16": {
+                        name: "Noida Sector 16",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "noida_sector_15": {
+                        name: "Noida Sector 15",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "new_ashok_nagar": {
+                        name: "New Ashok Nagar",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "mayur_vihar_extension": {
+                        name: "Mayur Vihar Extension",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "mayur_vihar_phase_1": {
+                        name: "Mayur Vihar Phase-I",
+                        lines: ["Blue", "Pink"],
+                        isDMRC: true
+                    },
+                    "akshardham": {
+                        name: "Akshardham",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "yamuna_bank": {
+                        name: "Yamuna Bank",
+                        lines: ["Blue", "BlueBranch"],
+                        isDMRC: true
+                    },
+                    "indraprastha": {
+                        name: "Indraprastha",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "supreme_court": {
+                        name: "Supreme Court (Pragati Maidan)",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "mandi_house": {
+                        name: "Mandi House",
+                        lines: ["Blue", "Violet"],
+                        isDMRC: true
+                    },
+                    "barakhamba_road": {
+                        name: "Barakhamba Road",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "ramakrishna_ashram_marg": {
+                        name: "Ramakrishna Ashram Marg",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "jhandewalan": {
+                        name: "Jhandewalan",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "karol_bagh": {
+                        name: "Karol Bagh",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "rajendra_place": {
+                        name: "Rajendra Place",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "patel_nagar": {
+                        name: "Patel Nagar",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "shadipur": {
+                        name: "Shadipur",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "kirti_nagar": {
+                        name: "Kirti Nagar",
+                        lines: ["Blue", "Green", "GreenBranch"],
+                        isDMRC: true
+                    },
+                    "moti_nagar": {
+                        name: "Moti Nagar",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "ramesh_nagar": {
+                        name: "Ramesh Nagar",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "rajouri_garden": {
+                        name: "Rajouri Garden",
+                        lines: ["Blue", "Pink"],
+                        isDMRC: true
+                    },
+                    "tagore_garden": {
+                        name: "Tagore Garden",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "subhash_nagar": {
+                        name: "Subhash Nagar",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "tilak_nagar": {
+                        name: "Tilak Nagar",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "janakpuri_east": {
+                        name: "Janakpuri East",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "janakpuri_west": {
+                        name: "Janakpuri West",
+                        lines: ["Blue", "Magenta"],
+                        isDMRC: true
+                    },
+                    "uttam_nagar_east": {
+                        name: "Uttam Nagar East",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "uttam_nagar_west": {
+                        name: "Uttam Nagar West",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "nawada": {
+                        name: "Nawada",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "dwarka_mor": {
+                        name: "Dwarka Mor",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "dwarka": {
+                        name: "Dwarka",
+                        lines: ["Blue", "Grey"],
+                        isDMRC: true
+                    },
+                    "dwarka_sector_14": {
+                        name: "Dwarka Sector 14",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "dwarka_sector_13": {
+                        name: "Dwarka Sector 13",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "dwarka_sector_12": {
+                        name: "Dwarka Sector 12",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "dwarka_sector_11": {
+                        name: "Dwarka Sector 11",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "dwarka_sector_10": {
+                        name: "Dwarka Sector 10",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "dwarka_sector_9": {
+                        name: "Dwarka Sector 9",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "dwarka_sector_8": {
+                        name: "Dwarka Sector 8",
+                        lines: ["Blue"],
+                        isDMRC: true
+                    },
+                    "dwarka_sector_21": {
+                        name: "Dwarka Sector 21",
+                        lines: ["Blue", "AirportExpress"],
+                        isDMRC: true
+                    },
+                    "laxmi_nagar": {
+                        name: "Laxmi Nagar",
+                        lines: ["BlueBranch"],
+                        isDMRC: true
+                    },
+                    "nirman_vihar": {
+                        name: "Nirman Vihar",
+                        lines: ["BlueBranch"],
+                        isDMRC: true
+                    },
+                    "preet_vihar": {
+                        name: "Preet Vihar",
+                        lines: ["BlueBranch"],
+                        isDMRC: true
+                    },
+                    "karkarduma": {
+                        name: "Karkarduma",
+                        lines: ["BlueBranch", "Pink"],
+                        isDMRC: true
+                    },
+                    "anand_vihar_isbt": {
+                        name: "Anand Vihar ISBT",
+                        lines: ["BlueBranch", "Pink"],
+                        isDMRC: true
+                    },
+                    "kaushambi": {
+                        name: "Kaushambi",
+                        lines: ["BlueBranch"],
+                        isDMRC: true
+                    },
+                    "vaishali": {
+                        name: "Vaishali",
+                        lines: ["BlueBranch"],
+                        isDMRC: true
+                    },
+                    "brig_hoshiar_singh": {
+                        name: "Brig. Hoshiar Singh",
+                        lines: ["Green"],
+                        isDMRC: true
+                    },
+                    "bahadurgarh_city": {
+                        name: "Bahadurgarh City",
+                        lines: ["Green"],
+                        isDMRC: true
+                    },
+                    "pandit_shree_ram_sharma": {
+                        name: "Pandit Shree Ram Sharma",
+                        lines: ["Green"],
+                        isDMRC: true
+                    },
+                    "tikri_border": {
+                        name: "Tikri Border",
+                        lines: ["Green"],
+                        isDMRC: true
+                    },
+                    "tikri_kalan": {
+                        name: "Tikri Kalan",
+                        lines: ["Green"],
+                        isDMRC: true
+                    },
+                    "gherwa_metro_station": {
+                        name: "Ghevra Metro Station",
+                        lines: ["Green"],
+                        isDMRC: true
+                    },
+                    "mundka_industrial_area": {
+                        name: "Mundka Industrial Area (MIA)",
+                        lines: ["Green"],
+                        isDMRC: true
+                    },
+                    "mundka": {
+                        name: "Mundka",
+                        lines: ["Green"],
+                        isDMRC: true
+                    },
+                    "rajdhani_park": {
+                        name: "Rajdhani Park",
+                        lines: ["Green"],
+                        isDMRC: true
+                    },
+                    "nangloi_railway_station": {
+                        name: "Nangloi Railway Station",
+                        lines: ["Green"],
+                        isDMRC: true
+                    },
+                    "nangloi": {
+                        name: "Nangloi",
+                        lines: ["Green"],
+                        isDMRC: true
+                    },
+                    "surajmal_stadium": {
+                        name: "Surajmal Stadium",
+                        lines: ["Green"],
+                        isDMRC: true
+                    },
+                    "udyog_nagar": {
+                        name: "Udyog Nagar",
+                        lines: ["Green"],
+                        isDMRC: true
+                    },
+                    "peeragarhi": {
+                        name: "Peeragarhi",
+                        lines: ["Green"],
+                        isDMRC: true
+                    },
+                    "paschim_vihar_west": {
+                        name: "Paschim Vihar West",
+                        lines: ["Green"],
+                        isDMRC: true
+                    },
+                    "paschim_vihar_east": {
+                        name: "Paschim Vihar East",
+                        lines: ["Green"],
+                        isDMRC: true
+                    },
+                    "madipur": {
+                        name: "Madipur",
+                        lines: ["Green"],
+                        isDMRC: true
+                    },
+                    "shivaji_park": {
+                        name: "Shivaji Park",
+                        lines: ["Green"],
+                        isDMRC: true
+                    },
+                    "punjabi_bagh_west": {
+                        name: "Punjabi Bagh West",
+                        lines: ["Green", "Pink"],
+                        isDMRC: true
+                    },
+                    "punjabi_bagh": {
+                        name: "Punjabi Bagh",
+                        lines: ["Green"],
+                        isDMRC: true
+                    },
+                    "ashok_park_main": {
+                        name: "Ashok Park Main",
+                        lines: ["Green", "GreenBranch"],
+                        isDMRC: true
+                    },
+                    "satguru_ram_singh_marg": {
+                        name: "Satguru Ram Singh Marg",
+                        lines: ["GreenBranch"],
+                        isDMRC: true
+                    },
+                    "lal_qila": {
+                        name: "Lal Qila",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "jama_masjid": {
+                        name: "Jama Masjid",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "delhi_gate": {
+                        name: "Delhi Gate",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "ito": {
+                        name: "ITO",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "janpath": {
+                        name: "Janpath",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "khan_market": {
+                        name: "Khan Market",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "jawaharlal_nehru_stadium": {
+                        name: "Jawaharlal Nehru Stadium",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "jangpura": {
+                        name: "Jangpura",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "lajpat_nagar": {
+                        name: "Lajpat Nagar",
+                        lines: ["Violet", "Pink"],
+                        isDMRC: true
+                    },
+                    "moolchand": {
+                        name: "Moolchand",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "kailash_colony": {
+                        name: "Kailash Colony",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "nehru_place": {
+                        name: "Nehru Place",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "kalkaji_mandir": {
+                        name: "Kalkaji Mandir",
+                        lines: ["Violet", "Magenta"],
+                        isDMRC: true
+                    },
+                    "govind_puri": {
+                        name: "Govind Puri",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "harkesh_nagar_okla": {
+                        name: "Harkesh Nagar Okhla",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "jasola_apollo": {
+                        name: "Jasola Apollo",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "sarita_vihar": {
+                        name: "Sarita Vihar",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "mohan_estate": {
+                        name: "Mohan Estate",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "tughlakabad_station": {
+                        name: "Tughlakabad Station",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "badarpur_border": {
+                        name: "Badarpur Border",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "sarai": {
+                        name: "Sarai",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "nhpc_chowk": {
+                        name: "NHPC Chowk",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "mewla_maharajpur": {
+                        name: "Mewla Maharajpur",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "sector_28": {
+                        name: "Sector 28",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "badkhal_mor": {
+                        name: "Badkhal Mor",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "faridabad_old": {
+                        name: "Faridabad Old",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "neelam_chowk_ajronda": {
+                        name: "Neelam Chowk Ajronda",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "bata_chowk": {
+                        name: "Bata Chowk",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "escorts_mujessar": {
+                        name: "Escorts Mujesar",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "sant_surdas_sihi": {
+                        name: "Sant Surdas (Sihi)",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "raja_nahar_singh": {
+                        name: "Raja Nahar Singh (Ballabhgarh)",
+                        lines: ["Violet"],
+                        isDMRC: true
+                    },
+                    "majlis_park": {
+                        name: "Majlis Park",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "shalimar_bagh": {
+                        name: "Shalimar Bagh",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "shakurpur": {
+                        name: "Shakurpur",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "esi_basaidarapur": {
+                        name: "ESI - Basaidarapur",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "maya_puri": {
+                        name: "Maya Puri",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "naraina_vihar": {
+                        name: "Naraina Vihar",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "delhi_cantt": {
+                        name: "Delhi Cantt.",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "durgabai_deshmukh_south_campus": {
+                        name: "Durgabai Deshmukh South Campus",
+                        lines: ["Pink", "AirportExpress"],
+                        isDMRC: true
+                    },
+                    "sir_m_vishveshwaraya_moti_bagh": {
+                        name: "Sir M Vishweshwaraiah Moti Bagh",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "bhikaji_cama_place": {
+                        name: "Bhikaji Cama Place",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "sarojini_nagar": {
+                        name: "Sarojini Nagar",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "south_extension": {
+                        name: "South Extension",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "vinobapuri": {
+                        name: "Vinobapuri",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "ashram": {
+                        name: "Ashram",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "sarai_kale_khan_nizamuddin": {
+                        name: "Sarai Kale Khan - Nizamuddin",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "mayur_vihar_pocket_1": {
+                        name: "Mayur Vihar Pocket 1",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "trilokpuri_sanjay_lake": {
+                        name: "Trilokpuri - Sanjay Lake",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "east_vinod_nagar_mayur_vihar_2": {
+                        name: "East Vinod Nagar - Mayur Vihar-II",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "mandawali_west_vinod_nagar": {
+                        name: "Mandawali - West Vinod Nagar",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "ip_extension": {
+                        name: "IP Extension",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "karkarduma_court": {
+                        name: "Karkarduma Court",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "krishna_nagar": {
+                        name: "Krishna Nagar",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "east_azad_nagar": {
+                        name: "East Azad Nagar",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "jaffrabad": {
+                        name: "Jaffrabad",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "maujpur_babarpur": {
+                        name: "Maujpur - Babarpur",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "gokulpuri": {
+                        name: "Gokulpuri",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "johri_enclave": {
+                        name: "Johri Enclave",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "shiv_vihar": {
+                        name: "Shiv Vihar",
+                        lines: ["Pink"],
+                        isDMRC: true
+                    },
+                    "dabri_mor_janakpuri_south": {
+                        name: "Dabri Mor - Janakpuri South",
+                        lines: ["Magenta"],
+                        isDMRC: true
+                    },
+                    "dashrath_puri": {
+                        name: "Dashrath Puri",
+                        lines: ["Magenta"],
+                        isDMRC: true
+                    },
+                    "palam": {
+                        name: "Palam",
+                        lines: ["Magenta"],
+                        isDMRC: true
+                    },
+                    "sadar_bazaar_cantonment": {
+                        name: "Sadar Bazaar Cantonment",
+                        lines: ["Magenta"],
+                        isDMRC: true
+                    },
+                    "terminal_1_igi_airport": {
+                        name: "Terminal 1 - IGI Airport",
+                        lines: ["Magenta"],
+                        isDMRC: true
+                    },
+                    "shankar_vihar": {
+                        name: "Shankar Vihar",
+                        lines: ["Magenta"],
+                        isDMRC: true
+                    },
+                    "vasant_vihar": {
+                        name: "Vasant Vihar",
+                        lines: ["Magenta"],
+                        isDMRC: true
+                    },
+                    "munirka": {
+                        name: "Munirka",
+                        lines: ["Magenta"],
+                        isDMRC: true
+                    },
+                    "rk_puram": {
+                        name: "R.K. Puram",
+                        lines: ["Magenta"],
+                        isDMRC: true
+                    },
+                    "iit_delhi": {
+                        name: "IIT Delhi",
+                        lines: ["Magenta"],
+                        isDMRC: true
+                    },
+                    "panchsheel_park": {
+                        name: "Panchsheel Park",
+                        lines: ["Magenta"],
+                        isDMRC: true
+                    },
+                    "chirag_delhi": {
+                        name: "Chirag Delhi",
+                        lines: ["Magenta"],
+                        isDMRC: true
+                    },
+                    "greater_kailash": {
+                        name: "Greater Kailash",
+                        lines: ["Magenta"],
+                        isDMRC: true
+                    },
+                    "nehru_enclave": {
+                        name: "Nehru Enclave",
+                        lines: ["Magenta"],
+                        isDMRC: true
+                    },
+                    "okhla_nsic": {
+                        name: "Okhla NSIC",
+                        lines: ["Magenta"],
+                        isDMRC: true
+                    },
+                    "sukhdev_vihar": {
+                        name: "Sukhdev Vihar",
+                        lines: ["Magenta"],
+                        isDMRC: true
+                    },
+                    "jamia_millia_islamia": {
+                        name: "Jamia Millia Islamia",
+                        lines: ["Magenta"],
+                        isDMRC: true
+                    },
+                    "okhla_vihar": {
+                        name: "Okhla Vihar",
+                        lines: ["Magenta"],
+                        isDMRC: true
+                    },
+                    "jasola_vihar_shaheen_bagh": {
+                        name: "Jasola Vihar Shaheen Bagh",
+                        lines: ["Magenta"],
+                        isDMRC: true
+                    },
+                    "kalindi_kunj": {
+                        name: "Kalindi Kunj",
+                        lines: ["Magenta"],
+                        isDMRC: true
+                    },
+                    "okhla_bird_sanctuary": {
+                        name: "Okhla Bird Sanctuary",
+                        lines: ["Magenta"],
+                        isDMRC: true
+                    },
+                    "nangli": {
+                        name: "Nangli",
+                        lines: ["Grey"],
+                        isDMRC: true
+                    },
+                    "dhansa_bus_stand": {
+                        name: "Dhansa Bus Stand",
+                        lines: ["Grey"],
+                        isDMRC: true
+                    },
+                    "shivaji_stadium": {
+                        name: "Shivaji Stadium",
+                        lines: ["AirportExpress"],
+                        isDMRC: true
+                    },
+                    "dhaula_kuan": {
+                        name: "Dhaula Kuan",
+                        lines: ["AirportExpress", "Pink"],
+                        isDMRC: true
+                    },
+                    "delhi_aerocity": {
+                        name: "Delhi Aerocity",
+                        lines: ["AirportExpress"],
+                        isDMRC: true
+                    },
+                    "igi_airport_terminal_3": {
+                        name: "IGI Airport (Terminal 3)",
+                        lines: ["AirportExpress"],
+                        isDMRC: true
+                    },
+                    "noida_sector_51": {
+                        name: "Noida Sector 51",
+                        lines: ["Aqua"],
+                        isDMRC: false
+                    },
+                    "noida_sector_50": {
+                        name: "Noida Sector 50",
+                        lines: ["Aqua"],
+                        isDMRC: false
+                    },
+                    "noida_sector_76": {
+                        name: "Noida Sector 76",
+                        lines: ["Aqua"],
+                        isDMRC: false
+                    },
+                    "noida_sector_101": {
+                        name: "Noida Sector 101",
+                        lines: ["Aqua"],
+                        isDMRC: false
+                    },
+                    "noida_sector_81": {
+                        name: "Noida Sector 81",
+                        lines: ["Aqua"],
+                        isDMRC: false
+                    },
+                    "nseznoida": {
+                        name: "NSEZ Noida",
+                        lines: ["Aqua"],
+                        isDMRC: false
+                    },
+                    "noida_sector_83": {
+                        name: "Noida Sector 83",
+                        lines: ["Aqua"],
+                        isDMRC: false
+                    },
+                    "noida_sector_137": {
+                        name: "Noida Sector 137",
+                        lines: ["Aqua"],
+                        isDMRC: false
+                    },
+                    "noida_sector_142": {
+                        name: "Noida Sector 142",
+                        lines: ["Aqua"],
+                        isDMRC: false
+                    },
+                    "noida_sector_143": {
+                        name: "Noida Sector 143",
+                        lines: ["Aqua"],
+                        isDMRC: false
+                    },
+                    "noida_sector_144": {
+                        name: "Noida Sector 144",
+                        lines: ["Aqua"],
+                        isDMRC: false
+                    },
+                    "noida_sector_145": {
+                        name: "Noida Sector 145",
+                        lines: ["Aqua"],
+                        isDMRC: false
+                    },
+                    "noida_sector_146": {
+                        name: "Noida Sector 146",
+                        lines: ["Aqua"],
+                        isDMRC: false
+                    },
+                    "noida_sector_147": {
+                        name: "Noida Sector 147",
+                        lines: ["Aqua"],
+                        isDMRC: false
+                    },
+                    "noida_sector_148": {
+                        name: "Noida Sector 148",
+                        lines: ["Aqua"],
+                        isDMRC: false
+                    },
+                    "knowledge_park_2": {
+                        name: "Knowledge Park II",
+                        lines: ["Aqua"],
+                        isDMRC: false
+                    },
+                    "pari_chowk": {
+                        name: "Pari Chowk",
+                        lines: ["Aqua"],
+                        isDMRC: false
+                    },
+                    "alpha_1": {
+                        name: "Alpha 1",
+                        lines: ["Aqua"],
+                        isDMRC: false
+                    },
+                    "delta_1": {
+                        name: "Delta 1",
+                        lines: ["Aqua"],
+                        isDMRC: false
+                    },
+                    "gnida_office": {
+                        name: "GNIDA Office",
+                        lines: ["Aqua"],
+                        isDMRC: false
+                    },
+                    "depot": {
+                        name: "Depot",
+                        lines: ["Aqua"],
+                        isDMRC: false
+                    },
+                    "phase_2_rapid": {
+                        name: "Phase 2",
+                        lines: ["Rapid"],
+                        isDMRC: true
+                    },
+                    "belvedere_towers": {
+                        name: "Belvedere Towers",
+                        lines: ["Rapid"],
+                        isDMRC: true
+                    },
+                    "cyber_city": {
+                        name: "Cyber City",
+                        lines: ["Rapid"],
+                        isDMRC: true
+                    },
+                    "moulsari_avenue": {
+                        name: "Moulsari Avenue",
+                        lines: ["Rapid"],
+                        isDMRC: true
+                    },
+                    "phase_3_rapid": {
+                        name: "Phase 3",
+                        lines: ["Rapid"],
+                        isDMRC: true
+                    },
+                    "sector_53_54": {
+                        name: "Sector 53-54",
+                        lines: ["Rapid"],
+                        isDMRC: true
+                    },
+                    "sector_54_chowk": {
+                        name: "Sector 54 Chowk",
+                        lines: ["Rapid"],
+                        isDMRC: true
+                    },
+                    "sector_55_56": {
+                        name: "Sector 55-56",
+                        lines: ["Rapid"],
+                        isDMRC: true
+                    },
+                },
+                lines: {
+                    "Red": {
+                        color: "#e41e26",
+                        stations: ["shaheedsthal", "hindonriver", "arthala", "mohan_nagar", "shyam_park", "major_mohinder_singh_nagar", "raj_bagh", "shaheed_nagar", "dilshadgarden", "jhilmil", "mansarovar_park", "shahdara", "welcome", "seelampur", "shastri_park", "kashmeregate", "tis_hazari", "pul_bangash", "pratap_nagar", "shastri_nagar", "inderlok", "kanhaiya_nagar", "keshav_puram", "netaji_subhash_place", "kohat_enclave", "pitampura", "rohini_east", "rohini_west", "rithala"],
+                        terminals: ["shaheedsthal", "rithala"]
+                    },
+                    "Yellow": {
+                        color: "#ffd700",
+                        stations: ["samaypurbadli", "rohini_sector_18_19", "haiderpurbadlimor", "jahangirpuri", "adarshnagar", "azadpur", "modeltown", "gurutegbahadurnagar", "vishwavidayalaya", "vidhan_sabha", "civil_lines", "kashmeregate", "chandni_chowk", "chawri_bazar", "newdelhi", "rajivchowk", "patelchowk", "central_secretariat", "udyog_bhawan", "lok_kalyan_marg", "jor_bagh", "dilli_haat_ina", "aiims", "green_park", "hauz_khas", "malviya_nagar", "saket", "qutab_minar", "chhattarpur", "sultanpur", "ghitorni", "arjangarh", "guru_dronacharya", "sikandarpur", "mg_road", "iffco_chowk", "millennium_city_centre_gurugram"],
+                        terminals: ["samaypurbadli", "millennium_city_centre_gurugram"]
+                    },
+                    "Blue": {
+                        color: "#0033a0",
+                        stations: ["noida_electronic_city", "noida_sector_62", "noida_sector_59", "noida_sector_61", "noida_sector_52", "noida_city_centre", "golf_course", "botanical_garden", "noida_sector_18", "noida_sector_16", "noida_sector_15", "new_ashok_nagar", "mayur_vihar_extension", "mayur_vihar_phase_1", "akshardham", "yamuna_bank", "indraprastha", "supreme_court", "mandi_house", "barakhamba_road", "rajivchowk", "ramakrishna_ashram_marg", "jhandewalan", "karol_bagh", "rajendra_place", "patel_nagar", "shadipur", "kirti_nagar", "moti_nagar", "ramesh_nagar", "rajouri_garden", "tagore_garden", "subhash_nagar", "tilak_nagar", "janakpuri_east", "janakpuri_west", "uttam_nagar_east", "uttam_nagar_west", "nawada", "dwarka_mor", "dwarka", "dwarka_sector_14", "dwarka_sector_13", "dwarka_sector_12", "dwarka_sector_11", "dwarka_sector_10", "dwarka_sector_9", "dwarka_sector_8", "dwarka_sector_21"],
+                        terminals: ["noida_electronic_city", "dwarka_sector_21"]
+                    },
+                    "BlueBranch": {
+                        color: "#0033a0",
+                        stations: ["yamuna_bank", "laxmi_nagar", "nirman_vihar", "preet_vihar", "karkarduma", "anand_vihar_isbt", "kaushambi", "vaishali"],
+                        terminals: ["yamuna_bank", "vaishali"]
+                    },
+                    "Green": {
+                        color: "#008000",
+                        stations: ["brig_hoshiar_singh", "bahadurgarh_city", "pandit_shree_ram_sharma", "tikri_border", "tikri_kalan", "gherwa_metro_station", "mundka_industrial_area", "mundka", "rajdhani_park", "nangloi_railway_station", "nangloi", "surajmal_stadium", "udyog_nagar", "peeragarhi", "paschim_vihar_west", "paschim_vihar_east", "madipur", "shivaji_park", "punjabi_bagh_west", "punjabi_bagh", "ashok_park_main", "inderlok"],
+                        terminals: ["brig_hoshiar_singh", "inderlok"]
+                    },
+                    "GreenBranch": {
+                        color: "#008000",
+                        stations: ["ashok_park_main", "satguru_ram_singh_marg", "kirti_nagar"],
+                        terminals: ["ashok_park_main", "kirti_nagar"]
+                    },
+                    "Violet": {
+                        color: "#8a2be2",
+                        stations: ["kashmeregate", "lal_qila", "jama_masjid", "delhi_gate", "ito", "mandi_house", "janpath", "central_secretariat", "khan_market", "jawaharlal_nehru_stadium", "jangpura", "lajpat_nagar", "moolchand", "kailash_colony", "nehru_place", "kalkaji_mandir", "govind_puri", "harkesh_nagar_okla", "jasola_apollo", "sarita_vihar", "mohan_estate", "tughlakabad_station", "badarpur_border", "sarai", "nhpc_chowk", "mewla_maharajpur", "sector_28", "badkhal_mor", "faridabad_old", "neelam_chowk_ajronda", "bata_chowk", "escorts_mujessar", "sant_surdas_sihi", "raja_nahar_singh"],
+                        terminals: ["kashmeregate", "raja_nahar_singh"]
+                    },
+                    "Pink": {
+                        color: "#ff69b4",
+                        stations: ["majlis_park", "azadpur", "shalimar_bagh", "netaji_subhash_place", "shakurpur", "punjabi_bagh_west", "esi_basaidarapur", "rajouri_garden", "maya_puri", "naraina_vihar", "delhi_cantt", "durgabai_deshmukh_south_campus", "sir_m_vishveshwaraya_moti_bagh", "bhikaji_cama_place", "sarojini_nagar", "dilli_haat_ina", "south_extension", "lajpat_nagar", "vinobapuri", "ashram", "sarai_kale_khan_nizamuddin", "mayur_vihar_phase_1", "mayur_vihar_pocket_1", "trilokpuri_sanjay_lake", "east_vinod_nagar_mayur_vihar_2", "mandawali_west_vinod_nagar", "ip_extension", "anand_vihar_isbt", "karkarduma", "karkarduma_court", "krishna_nagar", "east_azad_nagar", "welcome", "jaffrabad", "maujpur_babarpur", "gokulpuri", "johri_enclave", "shiv_vihar"],
+                        terminals: ["majlis_park", "shiv_vihar"]
+                    },
+                    "Magenta": {
+                        color: "#ff00ff",
+                        stations: ["janakpuri_west", "dabri_mor_janakpuri_south", "dashrath_puri", "palam", "sadar_bazaar_cantonment", "terminal_1_igi_airport", "shankar_vihar", "vasant_vihar", "munirka", "rk_puram", "iit_delhi", "hauz_khas", "panchsheel_park", "chirag_delhi", "greater_kailash", "nehru_enclave", "kalkaji_mandir", "okhla_nsic", "sukhdev_vihar", "jamia_millia_islamia", "okhla_vihar", "jasola_vihar_shaheen_bagh", "kalindi_kunj", "okhla_bird_sanctuary", "botanical_garden"],
+                        terminals: ["janakpuri_west", "botanical_garden"]
+                    },
+                    "Grey": {
+                        color: "#808080",
+                        stations: ["dwarka", "nangli", "dhansa_bus_stand"],
+                        terminals: ["dwarka", "dhansa_bus_stand"]
+                    },
+                    "AirportExpress": {
+                        color: "#ffa500",
+                        stations: ["newdelhi", "shivaji_stadium", "dhaula_kuan", "delhi_aerocity", "igi_airport_terminal_3", "dwarka_sector_21"],
+                        terminals: ["newdelhi", "dwarka_sector_21"]
+                    },
+                    "Aqua": {
+                        color: "#00ffff",
+                        stations: ["noida_sector_51", "noida_sector_50", "noida_sector_76", "noida_sector_101", "noida_sector_81", "nseznoida", "noida_sector_83", "noida_sector_137", "noida_sector_142", "noida_sector_143", "noida_sector_144", "noida_sector_145", "noida_sector_146", "noida_sector_147", "noida_sector_148", "knowledge_park_2", "pari_chowk", "alpha_1", "delta_1", "gnida_office", "depot"],
+                        terminals: ["noida_sector_51", "depot"]
+                    },
+                    "Rapid": {
+                        color: "#00aae4",
+                        stations: ["sikandarpur", "phase_2_rapid", "belvedere_towers", "cyber_city", "moulsari_avenue", "phase_3_rapid", "sector_53_54", "sector_54_chowk", "sector_55_56"],
+                        terminals: ["sikandarpur", "sector_55_56"]
+                    }
+                }
+            };
+            function getStationById(id) {
+                if (typeof id === 'string' && (id.startsWith('walk_') || id.startsWith('skywalk_')))
+                    return null;
+                return metroData.stations[id];
+            }
+            function getLineByName(name) {
+                if (name === 'Walk')
+                    return null;
+                return metroData.lines[name];
+            }
+            function getStationIdFromName(name) {
+                for (const id in metroData.stations)
+                    if (metroData.stations[id]?.name === name)
+                        return id;
+                return null;
+            }
+            function getLineColor(lineName) {
+                return metroData.lines[lineName]?.color || '#ccc';
+            }
+            function getLineTerminals(lineName) {
+                return metroData.lines[lineName]?.terminals || [];
+            }
+            function getDirection(lineName, startStationId, nextStationId) {
+                if (!lineName || lineName === 'Walk' || !startStationId || !nextStationId || typeof nextStationId !== 'string' || nextStationId.startsWith('walk_') || nextStationId.startsWith('skywalk_'))
+                    return "";
+                const line = getLineByName(lineName);
+                if (!line?.stations || !line?.terminals || line.terminals.length < 2)
+                    return `Towards end of ${lineName} Line`;
+                const startIndex = line.stations.indexOf(startStationId);
+                const nextIndex = line.stations.indexOf(nextStationId);
+                if (startIndex === -1 || nextIndex === -1)
+                    return `Towards end of ${lineName} Line`;
+                const targetTerminalId = (nextIndex > startIndex) ? line.terminals[1] : line.terminals[0];
+                const targetTerminal = getStationById(targetTerminalId);
+                return targetTerminal ? `Towards ${targetTerminal.name}` : `Towards end of ${lineName} Line`;
+            }
+            
+            function calculateAirportExpressFare(path) {
+                // Airport Express Line fare matrix based on latest DMRC fare chart (Updated)
+                const airportExpressFares = {
+                    'newdelhi': {
+                        'newdelhi': 11,
+                        'shivaji_stadium': 21,
+                        'dhaula_kuan': 43,
+                        'delhi_aerocity': 54,
+                        'igi_airport_terminal_3': 64,
+                        'dwarka_sector_21': 64,
+                        'yashobhoomi_dwarka_sector_25': 75
+                    },
+                    'shivaji_stadium': {
+                        'newdelhi': 21,
+                        'shivaji_stadium': 11,
+                        'dhaula_kuan': 21,
+                        'delhi_aerocity': 32,
+                        'igi_airport_terminal_3': 54,
+                        'dwarka_sector_21': 64,
+                        'yashobhoomi_dwarka_sector_25': 75
+                    },
+                    'dhaula_kuan': {
+                        'newdelhi': 43,
+                        'shivaji_stadium': 21,
+                        'dhaula_kuan': 11,
+                        'delhi_aerocity': 21,
+                        'igi_airport_terminal_3': 32,
+                        'dwarka_sector_21': 54,
+                        'yashobhoomi_dwarka_sector_25': 64
+                    },
+                    'delhi_aerocity': {
+                        'newdelhi': 54,
+                        'shivaji_stadium': 32,
+                        'dhaula_kuan': 21,
+                        'delhi_aerocity': 11,
+                        'igi_airport_terminal_3': 21,
+                        'dwarka_sector_21': 32,
+                        'yashobhoomi_dwarka_sector_25': 43
+                    },
+                    'igi_airport_terminal_3': {
+                        'newdelhi': 64,
+                        'shivaji_stadium': 54,
+                        'dhaula_kuan': 32,
+                        'delhi_aerocity': 21,
+                        'igi_airport_terminal_3': 11,
+                        'dwarka_sector_21': 21,
+                        'yashobhoomi_dwarka_sector_25': 32
+                    },
+                    'dwarka_sector_21': {
+                        'newdelhi': 64,
+                        'shivaji_stadium': 64,
+                        'dhaula_kuan': 54,
+                        'delhi_aerocity': 32,
+                        'igi_airport_terminal_3': 21,
+                        'dwarka_sector_21': 11,
+                        'yashobhoomi_dwarka_sector_25': 21
+                    },
+                    'yashobhoomi_dwarka_sector_25': {
+                        'newdelhi': 75,
+                        'shivaji_stadium': 75,
+                        'dhaula_kuan': 64,
+                        'delhi_aerocity': 43,
+                        'igi_airport_terminal_3': 32,
+                        'dwarka_sector_21': 21,
+                        'yashobhoomi_dwarka_sector_25': 11
+                    }
+                };
+                
+                // Find Airport Express stations in the path
+                let airportStations = [];
+                for (let step of path) {
+                    if (step.lineUsed === 'AirportExpress' && airportExpressFares[step.stationId]) {
+                        airportStations.push(step.stationId);
+                    }
+                }
+                
+                // If we have Airport Express stations, calculate fare from first to last
+                if (airportStations.length >= 2) {
+                    const firstStation = airportStations[0];
+                    const lastStation = airportStations[airportStations.length - 1];
+                    return airportExpressFares[firstStation]?.[lastStation] || 64; // Default to max fare if not found
+                }
+                
+                // Default Airport Express fare if stations not found in matrix
+                return 64;
+            }
+            
+            function calculateFare(path, dayType = 'weekday') {
+                let dmrcHopCount = 0
+                  , includesAqua = false
+                  , includesAirport = false;
+                let uniqueDmrcHops = new Set();
+                if (!path || path.length <= 1)
+                    return {
+                        fare: 0,
+                        includesAqua: false,
+                        includesAirport: false
+                    };
+                for (let i = 1; i < path.length; i++) {
+                    const currentStep = path[i]
+                      , prevStep = path[i - 1];
+                    if (currentStep.lineUsed === 'Walk')
+                        continue;
+                    const currentStationInfo = getStationById(currentStep.stationId);
+                    const prevStationInfo = getStationById(prevStep.stationId);
+                    const prevActionWasWalk = prevStep?.lineUsed === 'Walk';
+                    if (currentStationInfo && prevStationInfo && currentStationInfo.isDMRC && prevStationInfo.isDMRC && !prevActionWasWalk) {
+                        const hopId = [prevStep.stationId, currentStep.stationId].sort().join('-');
+                        if (!uniqueDmrcHops.has(hopId)) {
+                            uniqueDmrcHops.add(hopId);
+                            if (currentStep.lineUsed === 'AirportExpress')
+                                includesAirport = true;
+                        }
+                    }
+                    if ((currentStationInfo && !currentStationInfo.isDMRC && currentStationInfo.lines?.includes("Aqua")) || (prevStationInfo && !prevStationInfo.isDMRC && prevStationInfo.lines?.includes("Aqua")))
+                        includesAqua = true;
+                    if (currentStationInfo && currentStationInfo.lines?.includes("AirportExpress"))
+                        includesAirport = true;
+                }
+                dmrcHopCount = uniqueDmrcHops.size;
+                
+                // Calculate distance-based fare according to DMRC Fare Chart
+                // Distance estimation: approximately 1.5 km per hop for regular metro lines
+                const estimatedDistance = dmrcHopCount * 1.5;
+                
+                let fare = 0;
+                if (includesAirport) {
+                    // Airport Express Line station-to-station fare calculation
+                    fare = calculateAirportExpressFare(path);
+                } else if (dmrcHopCount > 0) {
+                    // DMRC Fare Chart - Updated with latest government-approved fares
+                    if (dayType === 'weekend' || dayType === 'holiday') {
+                        // Sunday & National Holidays fare structure
+                        if (estimatedDistance <= 2)
+                            fare = 10;
+                        else if (estimatedDistance <= 5)
+                            fare = 20;
+                        else if (estimatedDistance <= 12)
+                            fare = 30;
+                        else if (estimatedDistance <= 21)
+                            fare = 40;
+                        else if (estimatedDistance <= 32)
+                            fare = 50;
+                        else
+                            fare = 60;
+                    } else {
+                        // Monday-Saturday fare structure
+                        if (estimatedDistance <= 2)
+                            fare = 12;
+                        else if (estimatedDistance <= 5)
+                            fare = 22;
+                        else if (estimatedDistance <= 12)
+                            fare = 32;
+                        else if (estimatedDistance <= 21)
+                            fare = 42;
+                        else if (estimatedDistance <= 32)
+                            fare = 52;
+                        else
+                            fare = 62;
+                    }
+                } else if (!includesAqua && path.filter(s => s.lineUsed !== 'Walk').length > 1)
+                    fare = dayType === 'weekend' || dayType === 'holiday' ? 10 : 12; // Minimum fare based on day type
+                else if (includesAqua && dmrcHopCount === 0)
+                    fare = 0;
+                return {
+                    fare: fare,
+                    includesAqua: includesAqua,
+                    includesAirport: includesAirport
+                };
+            }
+            function calculateAquaFare(path) {
+                let aquaHops = 0;
+                if (!path || path.length <= 1)
+                    return 0;
+                for (let i = 1; i < path.length; i++) {
+                    const currentStep = path[i]
+                      , prevStep = path[i - 1];
+                    if (currentStep.lineUsed === 'Aqua' && prevStep.lineUsed !== 'Walk') {
+                        const currentStationInfo = getStationById(currentStep.stationId);
+                        const prevStationInfo = getStationById(prevStep.stationId);
+                        if (currentStationInfo && !currentStationInfo.isDMRC && currentStationInfo.lines.includes('Aqua') && prevStationInfo && !prevStationInfo.isDMRC && prevStationInfo.lines.includes('Aqua')) {
+                            aquaHops++;
+                        }
+                    } else if (currentStep.lineUsed === 'Aqua' && prevStep.lineUsed === 'Walk') {
+                        const stationBeforeWalkStep = path[i - 2];
+                        if (stationBeforeWalkStep) {
+                            const currentStationInfo = getStationById(currentStep.stationId);
+                            const stationBeforeWalkInfo = getStationById(stationBeforeWalkStep.stationId);
+                            if (currentStationInfo && !currentStationInfo.isDMRC && currentStationInfo.lines.includes('Aqua') && (!stationBeforeWalkInfo || stationBeforeWalkInfo.isDMRC || !stationBeforeWalkInfo.lines.includes('Aqua'))) {
+                                aquaHops++;
+                            } else if (currentStationInfo && !currentStationInfo.isDMRC && currentStationInfo.lines.includes('Aqua') && stationBeforeWalkInfo && !stationBeforeWalkInfo.isDMRC && stationBeforeWalkInfo.lines.includes('Aqua')) {
+                                aquaHops++;
+                            }
+                        } else {
+                            aquaHops++;
+                        }
+                    }
+                }
+                if (aquaHops === 0)
+                    return 0;
+                const stationsTravelled = aquaHops;
+                if (stationsTravelled === 1)
+                    return 10;
+                if (stationsTravelled === 2)
+                    return 15;
+                if (stationsTravelled >= 3 && stationsTravelled <= 6)
+                    return 20;
+                if (stationsTravelled >= 7 && stationsTravelled <= 9)
+                    return 30;
+                if (stationsTravelled >= 10 && stationsTravelled <= 16)
+                    return 40;
+                if (stationsTravelled >= 17)
+                    return 50;
+                return 0;
+            }
+            
+            function calculateRapidFare(path) {
+                // Rapid Metro Gurugram has a flat fare of Rs. 20 for single ride
+                if (!path || path.length <= 1)
+                    return 0;
+                
+                // Check if path includes any Rapid Metro stations
+                for (let step of path) {
+                    if (step.lineUsed === 'Rapid') {
+                        return 20; // Flat fare for Rapid Metro
+                    }
+                }
+                return 0;
+            }
+            
+            function calculateTime(path) {
+                const timePerStationHop = 2
+                  , timePerInterchange = 3
+                  , timePerWalk = 7
+                  , timePerSkywalk = 5;
+                let totalTime = 0;
+                if (!path || path.length <= 1)
+                    return 0;
+                for (let i = 1; i < path.length; i++) {
+                    const currentStep = path[i]
+                      , prevStep = path[i - 1];
+                    if (currentStep.lineUsed === 'Walk') {
+                        totalTime += currentStep.stationId?.startsWith('skywalk_') ? timePerSkywalk : timePerWalk;
+                    } else {
+                        if (prevStep?.lineUsed !== 'Walk')
+                            totalTime += timePerStationHop;
+                        if (prevStep?.lineUsed && prevStep.lineUsed !== 'Walk' && currentStep.lineUsed !== prevStep.lineUsed) {
+                            const prevPrevStep = path[i - 2];
+                            if (!prevPrevStep || prevPrevStep.lineUsed !== 'Walk')
+                                totalTime += timePerInterchange;
+                        }
+                    }
+                }
+                return totalTime;
+            }
+            function calculateDistance(path) {
+                const avgDistancePerStation = 1.5
+                  , walkDistance = 0.3
+                  , skywalkDistance = 0.7;
+                let totalDistance = 0;
+                if (!path || path.length <= 1)
+                    return "0.0";
+                for (let i = 1; i < path.length; i++) {
+                    const currentStep = path[i]
+                      , prevStep = path[i - 1];
+                    if (currentStep.lineUsed === 'Walk') {
+                        totalDistance += currentStep.stationId?.startsWith('skywalk_') ? skywalkDistance : walkDistance;
+                    } else if (prevStep && prevStep.lineUsed !== 'Walk') {
+                        totalDistance += avgDistancePerStation;
+                    }
+                }
+                return totalDistance.toFixed(1);
+            }
+            function countInterchanges(path) {
+                let interchanges = 0
+                  , walks = 0;
+                if (!path || path.length <= 1)
+                    return {
+                        interchanges: 0,
+                        walks: 0
+                    };
+                for (let i = 0; i < path.length - 1; i++) {
+                    const currentStep = path[i]
+                      , nextStep = path[i + 1];
+                    if (currentStep.lineUsed === 'Walk')
+                        continue;
+                    if (nextStep.lineUsed === 'Walk')
+                        walks++;
+                    else if (nextStep.lineUsed && currentStep.lineUsed && nextStep.lineUsed !== 'Walk' && currentStep.lineUsed !== 'Walk' && nextStep.lineUsed !== currentStep.lineUsed)
+                        interchanges++;
+                }
+                return {
+                    interchanges,
+                    walks
+                };
+            }
+            function findShortestRoute(startId, endId) {
+                if (!startId || !endId || startId === endId)
+                    return null;
+                let queue = [{
+                    id: startId,
+                    path: [{
+                        stationId: startId,
+                        lineUsed: null
+                    }],
+                    cost: 0
+                }];
+                let visited = new Map();
+                visited.set(startId, 0);
+                const COST_PER_HOP = 1
+                  , COST_PER_INTERCHANGE = 15
+                  , COST_PER_WALK = 25
+                  , COST_PER_SKYWALK = 20;
+                const MAX_ITERATIONS = 75000;
+                let iterations = 0;
+                while (queue.length > 0 && iterations < MAX_ITERATIONS) {
+                    iterations++;
+                    queue.sort( (a, b) => a.cost - b.cost);
+                    let current = queue.shift();
+                    let currentStationId = current.id
+                      , currentPath = current.path
+                      , currentCost = current.cost;
+                    let prevStep = currentPath[currentPath.length - 1];
+                    if (currentStationId === endId) {
+                        const finalPath = currentPath;
+                        const interchangeInfo = countInterchanges(finalPath);
+                        const fareInfo = calculateFare(finalPath, 'weekday');
+                        const finalTime = calculateTime(finalPath);
+                        const finalDistance = calculateDistance(finalPath);
+                        const stationCount = finalPath.filter(step => !step.stationId.startsWith('walk_') && !step.stationId.startsWith('skywalk_')).length - 1;
+                        return {
+                            path: finalPath,
+                            stations: Math.max(0, stationCount),
+                            interchanges: interchangeInfo.interchanges,
+                            walks: interchangeInfo.walks,
+                            fare: fareInfo.fare,
+                            includesAqua: fareInfo.includesAqua,
+                            includesAirport: fareInfo.includesAirport,
+                            time: finalTime,
+                            distance: finalDistance
+                        };
+                    }
+                    if (currentCost > (visited.get(currentStationId) ?? Infinity))
+                        continue;
+                    let currentStationData = getStationById(currentStationId);
+                    if (!currentStationData)
+                        continue;
+                    currentStationData.lines?.forEach(lineName => {
+                        if (lineName === 'Walk' || lineName === 'AirportExpressSkywalkPlaceholder' || lineName === 'PinkSkywalkPlaceholder')
+                            return;
+                        const line = getLineByName(lineName);
+                        if (!line?.stations)
+                            return;
+                        const stationIndex = line.stations.indexOf(currentStationId);
+                        if (stationIndex === -1)
+                            return;
+                        [stationIndex - 1, stationIndex + 1].forEach(neighborIndex => {
+                            if (neighborIndex >= 0 && neighborIndex < line.stations.length) {
+                                const neighborId = line.stations[neighborIndex];
+                                let hopCost = COST_PER_HOP;
+                                if (prevStep.lineUsed && prevStep.lineUsed !== 'Walk' && prevStep.lineUsed !== lineName)
+                                    hopCost += COST_PER_INTERCHANGE;
+                                const newCost = currentCost + hopCost;
+                                if (newCost < (visited.get(neighborId) ?? Infinity)) {
+                                    visited.set(neighborId, newCost);
+                                    let newPath = [...currentPath];
+                                    newPath.push({
+                                        stationId: neighborId,
+                                        lineUsed: lineName
+                                    });
+                                    queue.push({
+                                        id: neighborId,
+                                        path: newPath,
+                                        cost: newCost
+                                    });
+                                }
+                            }
+                        }
+                        );
+                    }
+                    );
+                    const processWalkOrSkywalk = (walkFromId, walkToId, arrivalLineAfterWalk, cost) => {
+                        const newCost = currentCost + cost;
+                        if (newCost < (visited.get(walkToId) ?? Infinity)) {
+                            visited.set(walkToId, newCost);
+                            let walkPath = [...currentPath];
+                            let walkStepId = cost === COST_PER_SKYWALK ? `skywalk_${walkFromId}_to_${walkToId}` : `walk_${walkFromId}_to_${walkToId}`;
+                            walkPath.push({
+                                stationId: walkStepId,
+                                lineUsed: 'Walk'
+                            });
+                            walkPath.push({
+                                stationId: walkToId,
+                                lineUsed: arrivalLineAfterWalk
+                            });
+                            queue.push({
+                                id: walkToId,
+                                path: walkPath,
+                                cost: newCost
+                            });
+                        }
+                    }
+                    ;
+                    if (prevStep.lineUsed !== 'Walk') {
+                        if (currentStationId === 'noida_sector_52')
+                            processWalkOrSkywalk('noida_sector_52', 'noida_sector_51', 'Aqua', COST_PER_WALK);
+                        else if (currentStationId === 'noida_sector_51')
+                            processWalkOrSkywalk('noida_sector_51', 'noida_sector_52', 'Blue', COST_PER_WALK);
+                        else if (currentStationId === 'dhaula_kuan')
+                            processWalkOrSkywalk('dhaula_kuan', 'durgabai_deshmukh_south_campus', 'Pink', COST_PER_SKYWALK);
+                        else if (currentStationId === 'durgabai_deshmukh_south_campus')
+                            processWalkOrSkywalk('durgabai_deshmukh_south_campus', 'dhaula_kuan', 'AirportExpress', COST_PER_SKYWALK);
+                    }
+                }
+                if (iterations >= MAX_ITERATIONS)
+                    console.warn("Route finding reached max iterations.");
+                return null;
+            }
+
+            const sourceSelect = document.getElementById('sourceStation');
+            const destinationSelect = document.getElementById('destinationStation');
+            const findRouteBtn = document.getElementById('findRouteBtn');
+            const resultDiv = document.getElementById('result');
+            const routeSummaryDiv = document.getElementById('route-summary');
+            const errorDiv = document.getElementById('error-message');
+            const visualRouteContainer = document.getElementById('visualRouteContainer');
+            const visualRouteDiv = document.querySelector('#visualRouteContainer .route-line-visual');
+            function populateDropdowns() {
+                const stationEntries = Object.entries(metroData.stations);
+                stationEntries.sort( ([,stationA], [,stationB]) => stationA.name.localeCompare(stationB.name));
+                sourceSelect.innerHTML = '<option value="">-- Select Station --</option>';
+                destinationSelect.innerHTML = '<option value="">-- Select Station --</option>';
+                stationEntries.forEach( ([id,station]) => {
+                    const lineInfo = station.lines?.filter(l => l !== 'AirportExpressSkywalkPlaceholder' && l !== 'PinkSkywalkPlaceholder').join(', ') || 'N/A';
+                    const optionText = `${station.name} (${lineInfo})`;
+                    const option = document.createElement('option');
+                    option.value = id;
+                    option.textContent = optionText;
+                    sourceSelect.appendChild(option.cloneNode(true));
+                    destinationSelect.appendChild(option.cloneNode(true));
+                }
+                );
+            }
+
+            function displayRoute(routeInfo) {
+                try {
+                    errorDiv.style.display = 'none';
+                    routeSummaryDiv.innerHTML = '';
+                    if (visualRouteDiv)
+                        visualRouteDiv.innerHTML = '';
+                    if (visualRouteContainer)
+                        visualRouteContainer.style.display = 'none';
+                    resultDiv.style.display = 'none';
+                    if (!routeInfo || !routeInfo.path || !Array.isArray(routeInfo.path) || routeInfo.path.length === 0) {
+                        console.error("Invalid routeInfo", routeInfo);
+                        errorDiv.textContent = "Sorry, invalid route data.";
+                        errorDiv.style.display = 'block';
+                        return;
+                    }
+                    const sourceStation = getStationById(routeInfo.path[0]?.stationId);
+                    let destinationStationStep = null;
+                    for (let k = routeInfo.path.length - 1; k >= 0; k--) {
+                        const step = routeInfo.path[k];
+                        if (step && step.stationId && !step.stationId.startsWith('walk_') && !step.stationId.startsWith('skywalk_')) {
+                            destinationStationStep = step;
+                            break;
+                        }
+                    }
+                    const destinationStation = destinationStationStep ? getStationById(destinationStationStep.stationId) : null;
+                    if (!sourceStation || !destinationStation) {
+                        console.error("Could not find start/end stations", routeInfo.path);
+                        errorDiv.textContent = "Error finding start/end stations.";
+                        errorDiv.style.display = 'block';
+                        return;
+                    }
+
+                    let summaryHTML = `<div class="route-header">Route Found!</div>`;
+                    summaryHTML += `<p><strong>From:</strong> ${sourceStation.name || 'Unknown'}</p>`;
+                    summaryHTML += `<p><strong>To:</strong> ${destinationStation.name || 'Unknown'}</p>`;
+                    summaryHTML += `<p><strong>Distance:</strong> ~${routeInfo.distance ?? 'N/A'} km</p>`;
+                    summaryHTML += `<p><strong>Est. Time:</strong> ~${routeInfo.time ?? 'N/A'} minutes</p>`;
+                    summaryHTML += `<p><strong>Stations:</strong> ${routeInfo.stations ?? 'N/A'} stops <span class="approx">(Approx.)</span></p>`;
+                    if (routeInfo.interchanges > 0 || routeInfo.walks > 0) {
+                        let interchangePoints = new Set();
+                        try {
+                            for (let i = 0; i < routeInfo.path.length - 1; i++) {
+                                const currentStep = routeInfo.path[i];
+                                const nextStep = routeInfo.path[i + 1];
+                                if (currentStep && nextStep && currentStep.stationId && nextStep.stationId) {
+                                    if (currentStep.lineUsed !== 'Walk') {
+                                        if (nextStep.lineUsed === 'Walk') {
+                                            const station = getStationById(currentStep.stationId);
+                                            if (station)
+                                                interchangePoints.add(`${station.name} (Walk/Skywalk)`);
+                                        } else if (nextStep.lineUsed && currentStep.lineUsed && nextStep.lineUsed !== currentStep.lineUsed) {
+                                            const station = getStationById(currentStep.stationId);
+                                            if (station)
+                                                interchangePoints.add(station.name);
+                                        }
+                                    }
+                                }
+                            }
+                            if (interchangePoints.size > 0) {
+                                summaryHTML += `<p><strong>Interchange Required at:</strong> ${Array.from(interchangePoints).join(', ')}</p>`;
+                            } else if (routeInfo.interchanges > 0 || routeInfo.walks > 0) {
+                                summaryHTML += `<p><strong>Interchanges:</strong> ${routeInfo.interchanges + routeInfo.walks}</p>`;
+                            }
+                        } catch (e) {
+                            summaryHTML += `<p><strong>Interchanges:</strong> Info unavailable</p>`;
+                        }
+                    } else {
+                        summaryHTML += `<p><strong>Interchanges:</strong> None</p>`;
+                    }
+
+                    let fareText = "";
+                    const dmrcFare = routeInfo.fare;
+                    const aquaFare = calculateAquaFare(routeInfo.path);
+                    const rapidFare = calculateRapidFare(routeInfo.path);
+                    
+                    // Build fare text with all applicable fares
+                    let fareComponents = [];
+                    
+                    if (routeInfo.includesAirport && dmrcFare > 0) {
+                        fareComponents.push(`₹ ${dmrcFare} (Airport Line)`);
+                    } else if (dmrcFare > 0) {
+                        fareComponents.push(`₹ ${dmrcFare} (DMRC)`);
+                    }
+                    
+                    if (aquaFare > 0) {
+                        fareComponents.push(`₹ ${aquaFare} (Aqua)`);
+                    }
+                    
+                    if (rapidFare > 0) {
+                        fareComponents.push(`₹ ${rapidFare} (Rapid Metro)`);
+                    }
+                    
+                    if (fareComponents.length > 0) {
+                        fareText = fareComponents.join(' + ');
+                        if (!routeInfo.includesAirport) {
+                            fareText += ' <span class="approx">(Approx.)</span>';
+                        }
+                    } else if (routeInfo.stations >= 0 && routeInfo.path.filter(s => s.lineUsed !== 'Walk').length > 1) {
+                        fareText = `₹ 12 <span class="approx">(Approx.)</span>`; // Updated minimum fare (weekday)
+                    } else if (routeInfo.path.length <= 1) {
+                        fareText = `₹ 0`;
+                    } else {
+                        fareText = `₹ ${dmrcFare ?? 0} <span class="approx">(Approx.)</span>`;
+                    }
+                    summaryHTML += `<p><strong>Est. Fare:</strong> ${fareText}</p>`;
+
+                    summaryHTML += `<h3>First & Last Train Timings:</h3>`;
+                    summaryHTML += `<p><strong>First Train:</strong> Generally starts around <strong>5:30 AM</strong>.</p>`;
+                    summaryHTML += `<p><strong>Last Train:</strong> Last train departure is usually around <strong>11:00 PM - 11:30 PM</strong>.</p>`;
+                    summaryHTML += `<p class="platform-note">(<strong>Note:</strong> These are general timings. Exact times can vary significantly based on the specific station and metro line. Please check the official DMRC app for precise information for your source station.)</p>`;
+
+                    summaryHTML += `<h3>Route Instructions:</h3><ul>`;
+                    let instructionAdded = false;
+                    let lastInstructionWasAlight = false;
+                    try {
+                        const firstHopStep = routeInfo.path.find( (step, index) => index > 0 && step && step.lineUsed && step.lineUsed !== 'Walk');
+                        if (firstHopStep) {
+                            const firstLine = firstHopStep.lineUsed;
+                            const firstStationId = routeInfo.path[0]?.stationId;
+                            if (firstStationId) {
+                                const firstDirection = getDirection(firstLine, firstStationId, firstHopStep.stationId);
+                                summaryHTML += `<li>Take the <strong>${firstLine || 'Unknown'} Line</strong> ${firstDirection}.</li>`;
+                                instructionAdded = true;
+                            }
+                        }
+                        for (let i = 0; i < routeInfo.path.length - 1; i++) {
+                            const currentStep = routeInfo.path[i];
+                            const nextStep = routeInfo.path[i + 1];
+                            if (!currentStep || !nextStep || !currentStep.stationId || !nextStep.stationId || !currentStep.lineUsed) {
+                                continue;
+                            }
+                            const isCurrentWalkAction = currentStep.lineUsed === 'Walk';
+                            const isNextWalkAction = nextStep.lineUsed === 'Walk';
+                            if (isCurrentWalkAction) {
+                                lastInstructionWasAlight = true;
+                                continue;
+                            }
+                            const currentStation = getStationById(currentStep.stationId);
+                            if (!currentStation)
+                                continue;
+                            if (isNextWalkAction) {
+                                const walkType = nextStep.stationId.startsWith('skywalk_') ? 'skywalk' : 'walk';
+                                const walkParts = nextStep.stationId.split('_');
+                                const walkToStationId = walkParts[3];
+                                const walkToStation = walkToStationId ? getStationById(walkToStationId) : null;
+                                summaryHTML += `<li>Alight at <strong>${currentStation.name}</strong> and ${walkType} to <strong>${walkToStation?.name || 'next station'}</strong>.</li>`;
+                                instructionAdded = true;
+                            } else if (nextStep.lineUsed && nextStep.lineUsed !== 'Walk' && currentStep.lineUsed !== nextStep.lineUsed) {
+                                const nextStationOnNewLine = getStationById(nextStep.stationId);
+                                if (nextStationOnNewLine) {
+                                    const changeToLine = nextStep.lineUsed;
+                                    const changeDirection = getDirection(changeToLine, currentStep.stationId, nextStep.stationId);
+                                    summaryHTML += `<li>Alight at <strong>${currentStation.name}</strong> and change to the <strong>${changeToLine || 'Unknown'} Line</strong> ${changeDirection}.</li>`;
+                                    instructionAdded = true;
+                                    lastInstructionWasAlight = true;
+                                }
+                            } else if (routeInfo.path[i - 1]?.lineUsed === 'Walk') {
+                                const lineToBoard = currentStep.lineUsed;
+                                const directionAfterWalk = getDirection(lineToBoard, currentStep.stationId, nextStep?.stationId);
+                                if (lineToBoard && lastInstructionWasAlight) {
+                                    summaryHTML += `<li>Board the <strong>${lineToBoard} Line</strong> train ${directionAfterWalk}.</li>`;
+                                    instructionAdded = true;
+                                    lastInstructionWasAlight = false;
+                                } else {
+                                    lastInstructionWasAlight = false;
+                                }
+                            } else {
+                                lastInstructionWasAlight = false;
+                            }
+                        }
+                        if (!instructionAdded && routeInfo.path.length > 1) {
+                            const firstHopStep = routeInfo.path[1];
+                            if (firstHopStep && firstHopStep.lineUsed != 'Walk') {
+                                const line = firstHopStep.lineUsed;
+                                summaryHTML += `<li>Take the <strong>${line} Line</strong> towards the destination.</li>`;
+                            }
+                        } else if (routeInfo.path.length <= 1) {
+                            summaryHTML += `<li>You are already at your destination.</li>`;
+                        }
+                    } catch (e) {
+                        summaryHTML += `<li>Error generating detailed steps.</li>`;
+                    }
+                    summaryHTML += `</ul>`;
+                    summaryHTML += `<p class="platform-note">(Platform numbers vary, please check signs at the station)</p>`;
+                    // Add disclaimers for special lines
+                    let disclaimers = [];
+                    if (routeInfo.includesAqua) disclaimers.push('Aqua Line');
+                    if (routeInfo.includesAirport) disclaimers.push('Airport Express Line');
+                    if (rapidFare > 0) disclaimers.push('Rapid Metro');
+                    
+                    if (disclaimers.length > 0) {
+                        if (disclaimers.length === 1) {
+                            summaryHTML += `<p class="disclaimer"><strong>Note:</strong> ${disclaimers[0]} has separate ticketing/fare structure.</p>`;
+                        } else {
+                            summaryHTML += `<p class="disclaimer"><strong>Note:</strong> ${disclaimers.join(', ')} have separate ticketing/fare structures.</p>`;
+                        }
+                    }
+                    routeSummaryDiv.innerHTML = summaryHTML;
+
+                    // --- START: THIS IS THE CORRECTED PART ---
+                    if (visualRouteDiv && visualRouteContainer) {
+                        visualRouteDiv.innerHTML = '';
+                        let currentVisualLeft = 15
+                          , prevNodeCenter = currentVisualLeft;
+                        routeInfo.path.forEach( (step, index) => {
+                            const stationId = step.stationId;
+                            const isWalkAction = stationId.startsWith('walk_') || stationId.startsWith('skywalk_');
+
+                            if (isWalkAction) {
+                                const walkDiv = document.createElement('div');
+                                walkDiv.classList.add('walk-segment');
+                                let walkText = "Walk";
+                                if (stationId.includes('dhaula_kuan'))
+                                    walkText = "Skywalk";
+                                else if (stationId.includes('noida_sector_51') || stationId.includes('noida_sector_52'))
+                                    walkText = "Walk Sec 51↔52";
+                                walkDiv.innerHTML = `<div class="walk-icon">🚶</div><div class="walk-text">${walkText}</div>`;
+                                visualRouteDiv.appendChild(walkDiv);
+
+                                const elementWidth = walkDiv.offsetWidth || 80;
+                                const elementCenter = currentVisualLeft + elementWidth / 2;
+
+                                if (index > 0) {
+                                    const segmentDiv = document.createElement('div');
+                                    segmentDiv.classList.add('line-segment', 'line-Walk');
+                                    const segmentWidth = elementCenter - prevNodeCenter;
+                                    segmentDiv.style.width = `${Math.max(0, segmentWidth)}px`;
+                                    segmentDiv.style.left = `${prevNodeCenter}px`;
+                                    visualRouteDiv.appendChild(segmentDiv);
+                                }
+                                currentVisualLeft += elementWidth + 20;
+                                prevNodeCenter = elementCenter;
+                                return;
+                            }
+
+                            const station = getStationById(stationId);
+                            if (!station)
+                                return;
+
+                            const nodeLine = step.lineUsed;
+                            const lineClass = `line-${nodeLine || 'Grey'}`;
+                            let isVisualInterchange = false;
+
+                            const prevStep = routeInfo.path[index - 1];
+                            const nextStep = routeInfo.path[index + 1];
+                            const prevLineUsed = prevStep?.lineUsed;
+                            const nextLineUsed = nextStep?.lineUsed;
+                            const prevIsWalkAction = prevLineUsed === 'Walk';
+                            const nextIsWalkAction = nextLineUsed === 'Walk';
+
+                            if (prevIsWalkAction || nextIsWalkAction) {
+                                isVisualInterchange = true;
+                            } else if (nodeLine && nodeLine !== 'Walk' && nextLineUsed && nextLineUsed !== 'Walk' && nodeLine !== nextLineUsed) {
+                                isVisualInterchange = true;
+                            }
+
+                            const nodeDiv = document.createElement('div');
+                            nodeDiv.classList.add('station-node', lineClass);
+                            if (isVisualInterchange)
+                                nodeDiv.classList.add('interchange');
+
+                            const circleDiv = document.createElement('div');
+                            circleDiv.classList.add('node-circle');
+                            const nameDiv = document.createElement('div');
+                            nameDiv.classList.add('station-name');
+                            nameDiv.textContent = station.name;
+
+                            nodeDiv.appendChild(circleDiv);
+                            nodeDiv.appendChild(nameDiv);
+
+                            if (isVisualInterchange) {
+                                const interchangeTextDiv = document.createElement('div');
+                                interchangeTextDiv.classList.add('interchange-text');
+                                let changeText = "Change Here";
+                                if (prevIsWalkAction || nextIsWalkAction) {
+                                    if (stationId === 'dhaula_kuan' || stationId === 'durgabai_deshmukh_south_campus')
+                                        changeText = "Skywalk/Change";
+                                    else if (stationId === 'noida_sector_51' || stationId === 'noida_sector_52')
+                                        changeText = "Walk/Change";
+                                    else
+                                        changeText = "Walk/Change";
+                                }
+                                interchangeTextDiv.textContent = changeText;
+                                nodeDiv.appendChild(interchangeTextDiv);
+                            }
+
+                            visualRouteDiv.appendChild(nodeDiv);
+
+                            const nodeWidth = nodeDiv.offsetWidth || 70;
+                            const nodeCenter = currentVisualLeft + nodeWidth / 2;
+
+                            if (index > 0 && prevStep && prevStep.lineUsed !== 'Walk') {
+                                const segmentLine = step.lineUsed;
+                                const segmentLineClass = `line-${segmentLine || 'Grey'}`;
+                                const segmentDiv = document.createElement('div');
+                                segmentDiv.classList.add('line-segment', segmentLineClass);
+                                const segmentWidth = nodeCenter - prevNodeCenter;
+                                segmentDiv.style.width = `${Math.max(0, segmentWidth)}px`;
+                                segmentDiv.style.left = `${prevNodeCenter}px`;
+                                visualRouteDiv.appendChild(segmentDiv);
+                            }
+
+                            currentVisualLeft += nodeWidth + 20;
+                            prevNodeCenter = nodeCenter;
+                        }
+                        );
+
+                        // --- FIX: This line sets the container width to prevent overflow ---
+                        visualRouteDiv.style.width = `${currentVisualLeft}px`;
+
+                        visualRouteContainer.style.display = 'block';
+                        visualRouteContainer.scrollLeft = 0;
+                    }
+                    // --- END: CORRECTED PART ---
+
+                    resultDiv.style.display = 'block';
+                } catch (error) {
+                    console.error("Error in displayRoute:", error);
+                    errorDiv.textContent = "Error displaying route.";
+                    errorDiv.style.display = 'block';
+                    resultDiv.style.display = 'none';
+                }
+            }
+            findRouteBtn.addEventListener('click', () => {
+                const sourceId = sourceSelect.value
+                  , destinationId = destinationSelect.value;
+                if (!sourceId || !destinationId) {
+                    errorDiv.textContent = "Please select stations.";
+                    errorDiv.style.display = 'block';
+                    resultDiv.style.display = 'none';
+                    return;
+                }
+                if (sourceId === destinationId) {
+                    errorDiv.textContent = "Stations cannot be same.";
+                    errorDiv.style.display = 'block';
+                    resultDiv.style.display = 'none';
+                    return;
+                }
+                errorDiv.style.display = 'none';
+                resultDiv.style.display = 'none';
+                setTimeout( () => {
+                    try {
+                        const route = findShortestRoute(sourceId, destinationId);
+                        if (route) {
+                            displayRoute(route);
+                        } else {
+                            errorDiv.textContent = "Could not find a route.";
+                            errorDiv.style.display = 'block';
+                        }
+                    } catch (e) {
+                        console.error("Error finding route:", e);
+                        errorDiv.textContent = "An unexpected error occurred.";
+                        errorDiv.style.display = 'block';
+                    }
+                }
+                , 50);
+            }
+            );
+            document.addEventListener('DOMContentLoaded', () => {
+                populateDropdowns();
+                const faqQuestions = document.querySelectorAll('.faq-question');
+                faqQuestions.forEach(question => {
+                    question.addEventListener('click', () => {
+                        const answer = question.nextElementSibling;
+                        question.classList.toggle('active');
+                        if (question.classList.contains('active')) {
+                            answer.style.maxHeight = answer.scrollHeight + 'px';
+                        } else {
+                            answer.style.maxHeight = null;
+                        }
+                    }
+                    );
+                }
+                );
+            }
+            );
+        </script>

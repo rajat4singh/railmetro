@@ -1,0 +1,333 @@
+<style>
+        /* style.css */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+        :root {
+            --metro-purple: #8c00c3; --metro-green: #008000; --metro-yellow: #ffd700; --text-color: #333; --light-text: #555; --bg-color: #f4f7fc; --container-bg: #fff; --border-color: #ccc; --focus-ring: rgba(140, 0, 195, 0.15); --result-bg: #f3e6f9; --result-border: #e0c6ed; --ad-bg: #f0f0f0; --footer-text-light: #e9ecef; --error-bg: #ffebee; --error-border: #e41e26; --form-wrapper-bg: #e9ecef; --footer-bg-dark: #212529;
+        }
+        html { height: 100%; }
+        body { font-family: 'Poppins', sans-serif, Arial, sans-serif; margin: 0; padding: 0; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; -webkit-text-size-adjust: 100%; display: flex; flex-direction: column; min-height: 100vh; }
+        .wrapper { flex: 1 0 auto; }
+        .container { max-width: 900px; width: 100%; margin: 0 auto; background-color: var(--container-bg); padding: 15px; border-radius: 0; box-shadow: none; box-sizing: border-box; }
+        h2 { color: var(--metro-purple); text-align: center; margin-bottom: 10px; font-weight: 600; font-size: 1.7em; margin-top: 15px; }
+        .description { text-align: center; margin-top: 0; margin-bottom: 20px; font-size: 0.9em; color: var(--light-text); }
+        .form-wrapper { background-color: var(--form-wrapper-bg); padding: 15px; border-radius: 8px; margin-bottom: 25px; border: 1px solid #dee2e6; }
+        .form-row { display: flex; flex-direction: column; gap: 15px; margin-bottom: 15px; }
+        .form-group { margin-bottom: 0; display: flex; flex-direction: column; width: 100%; }
+        label { margin-bottom: 5px; font-weight: 500; color: var(--light-text); font-size: 0.9em; }
+        select { padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 1rem; background-color: var(--container-bg); cursor: pointer; appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%238c00c3%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 15px center; background-size: 10px auto; width: 100%; box-sizing: border-box; }
+        select:focus { outline: none; border-color: var(--metro-purple); box-shadow: 0 0 0 3px var(--focus-ring); }
+        .form-wrapper button { padding: 12px 20px; background-color: var(--metro-purple); color: white; border: none; border-radius: 6px; font-size: 1.05rem; cursor: pointer; transition: background-color 0.3s ease, transform 0.1s ease; display: block; width: 100%; max-width: 250px; margin: 10px auto 0 auto; font-weight: 500; box-sizing: border-box; }
+        .form-wrapper button:hover { background-color: #6a0099; } .form-wrapper button:active { transform: scale(0.98); }
+        #result { margin-top: 25px; padding: 15px; background-color: var(--result-bg); border-left: 5px solid var(--metro-purple); border-radius: 8px; display: none; animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        #result h2 { margin-top: 0; color: var(--metro-purple); border-bottom: 1px solid var(--result-border); padding-bottom: 8px; margin-bottom: 15px; font-size: 1.3em; }
+        #route-summary { font-size: 0.95em; } #route-summary h3 { font-size: 1.1em; color: var(--metro-purple); margin-top: 20px; margin-bottom: 10px; } #route-summary p { margin-bottom: 8px; color: var(--text-color); } #route-summary p strong { color: var(--metro-purple); font-weight: 500; margin-right: 5px; } #route-summary span.approx { font-size: 0.9em; font-style: italic; color: var(--light-text); margin-left: 3px; } #route-summary .route-header { font-size: 1.2em; font-weight: 600; text-align: center; margin-bottom: 15px; color: var(--metro-green); } #route-summary ul { list-style: decimal; padding-left: 25px; margin-top: 10px; } #route-summary li { margin-bottom: 10px; padding-left: 5px; } #route-summary .platform-note { font-style: italic; color: var(--light-text); font-size: 0.85em; margin-top: 15px; text-align: center; } #route-summary .disclaimer { font-size: 0.85em; color: #e41e26; margin-top: 15px; border-top: 1px dashed #ffcdd2; padding-top: 10px; font-weight: 500; }
+        #visualRouteContainer { margin-top: 30px; padding: 0; border: 1px solid #e0e0e0; border-radius: 8px; background-color: var(--container-bg); overflow-x: auto; overflow-y: hidden; position: relative; min-height: 150px; box-sizing: border-box; -webkit-overflow-scrolling: touch; }
+        #visualRouteContainer h3 { padding: 15px 15px 10px 15px; margin: 0; color: var(--metro-purple); font-size: 1.2em; border-bottom: 1px solid var(--result-border); background-color: var(--container-bg); }
+        .route-line-visual { display: inline-flex; align-items: flex-start; position: relative; height: 100px; padding: 20px 15px 10px 15px; box-sizing: border-box; min-width: 100%; }
+        .station-node { display: inline-flex; flex-direction: column; align-items: center; text-align: center; margin: 0 10px; position: relative; z-index: 2; min-width: 60px; }
+        .node-circle { width: 16px; height: 16px; border-radius: 50%; background-color: #ccc; border: 2px solid white; box-shadow: 0 0 0 2px #ccc; margin-bottom: 8px; position: relative; z-index: 2; flex-shrink: 0; }
+         .station-name { font-size: 0.75em; white-space: normal; max-width: 70px; line-height: 1.2; font-weight: 400; color: #555; word-wrap: break-word; }
+        .station-node.line-Purple .node-circle { background-color: var(--metro-purple); box-shadow: 0 0 0 2px var(--metro-purple);} .station-node.line-Green .node-circle { background-color: var(--metro-green); box-shadow: 0 0 0 2px var(--metro-green);} .station-node.line-Yellow .node-circle { background-color: var(--metro-yellow); box-shadow: 0 0 0 2px var(--metro-yellow);} .station-node.line-Walk .node-circle { background-color: #757575; box-shadow: 0 0 0 2px #757575;}
+        .station-node.interchange .node-circle { transform: scale(1.5); background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"%23ffffff\"><path d=\"M16.01 11H4v2h12.01v3L20 12l-3.99-4v3zM8 19h12v-2H8v-3l-4 4 4 4v-3z\"/></svg>'); background-size: 65%; background-repeat: no-repeat; background-position: center; background-color: #ffa500 !important; box-shadow: 0 0 0 2px #ffa500 !important; }
+         .station-node.interchange .station-name { font-weight: 600; color: #cc8400; margin-top: 2px; }
+         .interchange-text { font-size: 0.7em; color: #ffa500; font-weight: bold; display: block; margin-top: -5px; }
+         .walk-segment { display: inline-flex; flex-direction: column; align-items: center; text-align: center; margin: 0 15px; position: relative; z-index: 2; min-width: 80px; }
+         .walk-segment .walk-icon { font-size: 1.8em; color: #757575; margin-bottom: 5px; }
+         .walk-segment .walk-text { font-size: 0.75em; white-space: normal; max-width: 70px; line-height: 1.2; font-weight: 500; color: #757575; }
+        .line-segment { position: absolute; height: 5px; background-color: #ccc; top: 30px; transform: translateY(-50%); z-index: 1; border-radius: 3px; }
+        .line-segment.line-Purple { background-color: var(--metro-purple); } .line-segment.line-Green { background-color: var(--metro-green); } .line-segment.line-Yellow { background-color: var(--metro-yellow); }
+        .line-segment.line-Walk { background: repeating-linear-gradient(90deg, #aaa, #aaa 4px, transparent 4px, transparent 8px); height: 3px; top: 40px; }
+        .error { color: var(--error-border); font-weight: 500; margin-top: 15px; text-align: center; padding: 8px; background-color: var(--error-bg); border: 1px solid var(--error-border); border-radius: 5px; display: none; }
+        footer { flex-shrink: 0; text-align: center; padding: 25px 15px; font-size: 0.9em; background-color: var(--bg-color); color: var(--text-color); width: 100%; box-sizing: border-box; border-top: 1px solid #dee2e6; }
+        .faq-section { text-align: left; max-width: 900px; margin: 30px auto; }
+        .faq-section h2 { color: var(--metro-purple); text-align: center; margin-bottom: 25px; font-size: 1.8em; font-weight: 600; }
+        .faq-container { display: flex; flex-direction: column; gap: 12px; }
+        .faq-item { background-color: #ffffff; border-radius: 8px; border: 1px solid var(--result-border); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); overflow: hidden; }
+        .faq-question { background-color: transparent; border: none; padding: 15px 20px; width: 100%; text-align: left; color: #6a0099; font-size: 1.05em; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: 'Poppins', sans-serif; }
+        .faq-question::after { content: '+'; font-size: 1.6em; font-weight: 300; color: var(--metro-purple); transition: transform 0.3s ease; }
+        .faq-question.active::after { content: '−'; transform: rotate(180deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease-out; background-color: #fdfdff; }
+        .faq-answer p { padding: 0 20px 20px 20px; margin: 0; color: var(--light-text); font-size: 0.95em; line-height: 1.7; border-top: 1px solid #eef3fe; padding-top: 15px; }
+        .faq-answer p a { color: var(--metro-purple); text-decoration: none; font-weight: 500; } .faq-answer p a:hover { text-decoration: underline; } .faq-answer p strong { color: var(--metro-purple); }
+        .disclaimer-para { text-align: center; font-size: 0.85em; max-width: 900px; margin: 0 auto; padding-top: 15px; border-top: 1px solid #dee2e6; color: #6c757d; }
+
+        @media (min-width: 768px) {
+            body { padding: 15px 0 0 0; } .container { padding: 20px 30px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1); margin: 15px auto 0 auto; } h1 { font-size: 1.8em; } .description { font-size: 0.95em; } .form-row { flex-direction: row; } .form-group { flex-grow: 1; } .form-wrapper button { width: auto; max-width: none; margin: 0 auto; } #result { padding: 20px; border-left-width: 6px; } #result h2 { font-size: 1.4em; }
+        }
+
+    </style>
+
+
+
+
+
+
+
+
+
+
+
+<div class="wrapper">
+        <div class="container">
+
+            <h2>Namma Metro Route Finder</h2>
+
+            <div class="form-wrapper">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sourceStation">Source Station:</label>
+                        <select id="sourceStation" name="sourceStation"><option value="">-- Select Station --</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="destinationStation">Destination Station:</label>
+                        <select id="destinationStation" name="destinationStation"><option value="">-- Select Station --</option></select>
+                    </div>
+                </div>
+                <button id="findRouteBtn">Find Route</button>
+            </div>
+
+            <div id="error-message" class="error"></div>
+
+            <div id="result">
+                <h2>Journey Details</h2>
+                <div id="route-summary"></div>
+                <div id="visualRouteContainer" style="display: none;">
+                    <h3>Visual Route:</h3>
+                    <div class="route-line-visual"></div>
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+<script>
+    // --- SCRIPT (LOGIC IS UNCHANGED) ---
+    const metroData = {
+        stations: {
+            "challaghatta": { name: "Challaghatta", lines: ["Purple"] },
+            "kengeri_bus_terminal": { name: "Kengeri Bus Terminal", lines: ["Purple"] },
+            "kengeri": { name: "Kengeri", lines: ["Purple"] },
+            "jnanabharathi": { name: "Jnanabharathi", lines: ["Purple"] },
+            "pattanagere": { name: "Pattanagere", lines: ["Purple"] },
+            "rajarajeshwari_nagar": { name: "Rajarajeshwari Nagar", lines: ["Purple"] },
+            "mysore_road": { name: "Mysuru Road", lines: ["Purple"] },
+            "deepanjali_nagar": { name: "Deepanjali Nagar", lines: ["Purple"] },
+            "attiguppe": { name: "Attiguppe", lines: ["Purple"] },
+            "vijayanagar": { name: "Vijayanagar", lines: ["Purple"] },
+            "hosahalli": { name: "Hosahalli", lines: ["Purple"] },
+            "magadi_road": { name: "Magadi Road", lines: ["Purple"] },
+            "ksr_city_railway_station": { name: "KSR City Railway Station", lines: ["Purple"] },
+            "majestic": { name: "Nadaprabhu Kempegowda Station, Majestic", lines: ["Purple", "Green"] },
+            "sir_m_visveshwaraya_station": { name: "Sir M. Visveshwaraya Station, Central College", lines: ["Purple"] },
+            "dr_br_ambedkar_station": { name: "Dr. B.R. Ambedkar Station, Vidhana Soudha", lines: ["Purple"] },
+            "cubbon_park": { name: "Cubbon Park", lines: ["Purple"] },
+            "mg_road": { name: "MG Road", lines: ["Purple"] },
+            "trinity": { name: "Trinity", lines: ["Purple"] },
+            "halasuru": { name: "Halasuru", lines: ["Purple"] },
+            "indiranagar": { name: "Indiranagar", lines: ["Purple"] },
+            "swami_vivekananda_road": { name: "Swami Vivekananda Road", lines: ["Purple"] },
+            "baiyappanahalli": { name: "Baiyappanahalli", lines: ["Purple"] },
+            "benniganahalli": { name: "Benniganahalli", lines: ["Purple"] },
+            "krishnarajapura": { name: "Krishnarajapura", lines: ["Purple"] },
+            "mahadevapura": { name: "Mahadevapura", lines: ["Purple"] },
+            "garudacharpalya": { name: "Garudacharpalya", lines: ["Purple"] },
+            "hoodi_junction": { name: "Hoodi Junction", lines: ["Purple"] },
+            "sitarama_palya": { name: "Sitarama Palya", lines: ["Purple"] },
+            "kundalahalli": { name: "Kundalahalli", lines: ["Purple"] },
+            "nallurhalli": { name: "Nallurhalli", lines: ["Purple"] },
+            "sathya_sai_hospital": { name: "Sri Sathya Sai Hospital", lines: ["Purple"] },
+            "pattandur_agrahara": { name: "Pattandur Agrahara", lines: ["Purple"] },
+            "kadugodi_tree_park": { name: "Kadugodi Tree Park", lines: ["Purple"] },
+            "hopefarm_channasandra": { name: "Hopefarm Channasandra", lines: ["Purple"] },
+            "channasandra": { name: "Channasandra", lines: ["Purple"] },
+            "whitefield": { name: "Whitefield (Kadugodi)", lines: ["Purple"] },
+            "madavara": { name: "Madavara", lines: ["Green"] },
+            "chikkabidarakallu": { name: "Chikkabidarakallu", lines: ["Green"] },
+            "manjunathanagar": { name: "Manjunathanagar", lines: ["Green"] },
+            "nagasandra": { name: "Nagasandra", lines: ["Green"] },
+            "dasarahalli": { name: "Dasarahalli", lines: ["Green"] },
+            "jalahalli": { name: "Jalahalli", lines: ["Green"] },
+            "peenya_industry": { name: "Peenya Industry", lines: ["Green"] },
+            "peenya": { name: "Peenya", lines: ["Green"] },
+            "goraguntepalya": { name: "Goraguntepalya", lines: ["Green"] },
+            "yeshwanthpur": { name: "Yeshwanthpur", lines: ["Green"] },
+            "sandal_soap_factory": { name: "Sandal Soap Factory", lines: ["Green"] },
+            "mahalakshmi": { name: "Mahalakshmi", lines: ["Green"] },
+            "rajajinagar": { name: "Rajajinagar", lines: ["Green"] },
+            "mahakavi_kuvempu_road": { name: "Mahakavi Kuvempu Road", lines: ["Green"] },
+            "srirampura": { name: "Srirampura", lines: ["Green"] },
+            "sampige_road": { name: "Sampige Road", lines: ["Green"] },
+            "chickpete": { name: "Chickpete", lines: ["Green"] },
+            "krishna_rajendra_market": { name: "Krishna Rajendra Market", lines: ["Green"] },
+            "national_college": { name: "National College", lines: ["Green"] },
+            "lalbagh": { name: "Lalbagh", lines: ["Green"] },
+            "south_end_circle": { name: "South End Circle", lines: ["Green"] },
+            "jayanagar": { name: "Jayanagar", lines: ["Green"] },
+            "rv_road": { name: "RV Road", lines: ["Green", "Yellow"] },
+            "banashankari": { name: "Banashankari", lines: ["Green"] },
+            "jp_nagar": { name: "Jaya Prakash Nagar", lines: ["Green"] },
+            "yelachenahalli": { name: "Yelachenahalli", lines: ["Green"] },
+            "konankunte_cross": { name: "Konankunte Cross", lines: ["Green"] },
+            "doddakallasandra": { name: "Doddakallasandra", lines: ["Green"] },
+            "vajarahalli": { name: "Vajarahalli", lines: ["Green"] },
+            "thalaghattapura": { name: "Thalaghattapura", lines: ["Green"] },
+            "silk_institute": { name: "Silk Institute", lines: ["Green"] },
+            "ragigudda": { name: "Ragigudda", lines: ["Yellow"] },
+            "jayadeva_hospital": { name: "Jayadeva Hospital", lines: ["Yellow"] },
+            "btm_layout": { name: "BTM Layout", lines: ["Yellow"] },
+            "central_silk_board": { name: "Central Silk Board", lines: ["Yellow"] },
+            "hsr_layout": { name: "HSR Layout", lines: ["Yellow"] },
+            "oxford_college": { name: "Oxford College", lines: ["Yellow"] },
+            "hongasandra": { name: "Hongasandra", lines: ["Yellow"] },
+            "kudlu_gate": { name: "Kudlu Gate", lines: ["Yellow"] },
+            "singasandra": { name: "Singasandra", lines: ["Yellow"] },
+            "hosa_road": { name: "Hosa Road", lines: ["Yellow"] },
+            "electronic_city_1": { name: "Electronic City-I", lines: ["Yellow"] },
+            "konappana_agrahara": { name: "Konappana Agrahara", lines: ["Yellow"] },
+            "huskur_road": { name: "Huskur Road", lines: ["Yellow"] },
+            "hebbagodi": { name: "Hebbagodi", lines: ["Yellow"] },
+            "bommasandra": { name: "Bommasandra", lines: ["Yellow"] }
+        },
+        lines: {
+            "Purple": {
+                color: "#8c00c3",
+                stations: ["challaghatta", "kengeri_bus_terminal", "kengeri", "jnanabharathi", "pattanagere", "rajarajeshwari_nagar", "mysore_road", "deepanjali_nagar", "attiguppe", "vijayanagar", "hosahalli", "magadi_road", "ksr_city_railway_station", "majestic", "sir_m_visveshwaraya_station", "dr_br_ambedkar_station", "cubbon_park", "mg_road", "trinity", "halasuru", "indiranagar", "swami_vivekananda_road", "baiyappanahalli", "benniganahalli", "krishnarajapura", "mahadevapura", "garudacharpalya", "hoodi_junction", "sitarama_palya", "kundalahalli", "nallurhalli", "sathya_sai_hospital", "pattandur_agrahara", "kadugodi_tree_park", "hopefarm_channasandra", "channasandra", "whitefield"],
+                terminals: ["challaghatta", "whitefield"]
+            },
+            "Green": {
+                color: "#008000",
+                stations: ["madavara", "chikkabidarakallu", "manjunathanagar", "nagasandra", "dasarahalli", "jalahalli", "peenya_industry", "peenya", "goraguntepalya", "yeshwanthpur", "sandal_soap_factory", "mahalakshmi", "rajajinagar", "mahakavi_kuvempu_road", "srirampura", "sampige_road", "majestic", "chickpete", "krishna_rajendra_market", "national_college", "lalbagh", "south_end_circle", "jayanagar", "rv_road", "banashankari", "jp_nagar", "yelachenahalli", "konankunte_cross", "doddakallasandra", "vajarahalli", "thalaghattapura", "silk_institute"],
+                terminals: ["madavara", "silk_institute"]
+            },
+            "Yellow": {
+                color: "#ffd700",
+                stations: ["rv_road", "ragigudda", "jayadeva_hospital", "btm_layout", "central_silk_board", "hsr_layout", "oxford_college", "hongasandra", "kudlu_gate", "singasandra", "hosa_road", "electronic_city_1", "konappana_agrahara", "huskur_road", "hebbagodi", "bommasandra"],
+                terminals: ["rv_road", "bommasandra"]
+            }
+        }
+    };
+    function getStationById(id) { if (typeof id === 'string' && (id.startsWith('walk_') || id.startsWith('skywalk_'))) return null; return metroData.stations[id]; } function getLineByName(name) { if (name === 'Walk') return null; return metroData.lines[name]; } function getStationIdFromName(name) { for (const id in metroData.stations) if (metroData.stations[id]?.name === name) return id; return null; } function getLineColor(lineName) { return metroData.lines[lineName]?.color || '#ccc'; } function getLineTerminals(lineName) { return metroData.lines[lineName]?.terminals || []; } function getDirection(lineName, startStationId, nextStationId) { if (!lineName || lineName === 'Walk' || !startStationId || !nextStationId || typeof nextStationId !== 'string' || nextStationId.startsWith('walk_') || nextStationId.startsWith('skywalk_')) return ""; const line = getLineByName(lineName); if (!line?.stations || !line?.terminals || line.terminals.length < 2) return `Towards end of ${lineName} Line`; const startIndex = line.stations.indexOf(startStationId); const nextIndex = line.stations.indexOf(nextStationId); if (startIndex === -1 || nextIndex === -1) return `Towards end of ${lineName} Line`; const targetTerminalId = (nextIndex > startIndex) ? line.terminals[1] : line.terminals[0]; const targetTerminal = getStationById(targetTerminalId); return targetTerminal ? `Towards ${targetTerminal.name}` : `Towards end of ${lineName} Line`; }
+    function calculateFare(path) { let hopCount = 0; let uniqueHops = new Set(); if (!path || path.length <= 1) return { fare: 0 }; for (let i = 1; i < path.length; i++) { const currentStep = path[i], prevStep = path[i - 1]; if (currentStep.lineUsed === 'Walk') continue; const hopId = [prevStep.stationId, currentStep.stationId].sort().join('-'); if(!uniqueHops.has(hopId)){ uniqueHops.add(hopId); } } hopCount = uniqueHops.size; let fare = 0; if (hopCount > 0) { if (hopCount <= 2) fare = 10; else if (hopCount <= 5) fare = 20; else if (hopCount <= 12) fare = 30; else if (hopCount <= 21) fare = 40; else if (hopCount <= 32) fare = 50; else fare = 60; } else if (path.filter(s => s.lineUsed !== 'Walk').length > 1) fare = 10; return { fare: fare }; }
+    function calculateTime(path) { const timePerStationHop = 2, timePerInterchange = 3; let totalTime = 0; if (!path || path.length <= 1) return 0; for (let i = 1; i < path.length; i++) { const currentStep = path[i], prevStep = path[i - 1]; if(prevStep?.lineUsed !== 'Walk') totalTime += timePerStationHop; if (prevStep?.lineUsed && prevStep.lineUsed !== 'Walk' && currentStep.lineUsed !== prevStep.lineUsed) { totalTime += timePerInterchange; } } return totalTime; }
+    function calculateDistance(path) { const avgDistancePerStation = 1.5; let totalDistance = 0; if (!path || path.length <= 1) return "0.0"; for (let i = 1; i < path.length; i++) { const prevStep = path[i - 1]; if (prevStep && prevStep.lineUsed !== 'Walk') { totalDistance += avgDistancePerStation; } } return totalDistance.toFixed(1); }
+    function countInterchanges(path) { let interchanges = 0; if (!path || path.length <= 1) return { interchanges: 0 }; for (let i = 0; i < path.length - 1; i++) { const currentStep = path[i], nextStep = path[i+1]; if (nextStep.lineUsed && currentStep.lineUsed && nextStep.lineUsed !== 'Walk' && currentStep.lineUsed !== 'Walk' && nextStep.lineUsed !== currentStep.lineUsed) interchanges++; } return { interchanges }; }
+    function findShortestRoute(startId, endId) { if (!startId || !endId || startId === endId) return null; let queue = [{ id: startId, path: [{ stationId: startId, lineUsed: null }], cost: 0 }]; let visited = new Map(); visited.set(startId, 0); const COST_PER_HOP = 1, COST_PER_INTERCHANGE = 5; const MAX_ITERATIONS = 50000; let iterations = 0; while (queue.length > 0 && iterations < MAX_ITERATIONS) { iterations++; queue.sort((a, b) => a.cost - b.cost); let current = queue.shift(); let currentStationId = current.id, currentPath = current.path, currentCost = current.cost; let prevStep = currentPath[currentPath.length - 1]; if (currentStationId === endId) { const finalPath = currentPath; const interchangeInfo = countInterchanges(finalPath); const fareInfo = calculateFare(finalPath); const finalTime = calculateTime(finalPath); const finalDistance = calculateDistance(finalPath); const stationCount = finalPath.filter(step => !step.stationId.startsWith('walk_')).length - 1; return { path: finalPath, stations: Math.max(0, stationCount), interchanges: interchangeInfo.interchanges, fare: fareInfo.fare, time: finalTime, distance: finalDistance }; } if (currentCost > (visited.get(currentStationId) ?? Infinity)) continue; let currentStationData = getStationById(currentStationId); if (!currentStationData) continue; currentStationData.lines?.forEach(lineName => { const line = getLineByName(lineName); if (!line?.stations) return; const stationIndex = line.stations.indexOf(currentStationId); if (stationIndex === -1) return; [stationIndex - 1, stationIndex + 1].forEach(neighborIndex => { if (neighborIndex >= 0 && neighborIndex < line.stations.length) { const neighborId = line.stations[neighborIndex]; let hopCost = COST_PER_HOP; if (prevStep.lineUsed && prevStep.lineUsed !== 'Walk' && prevStep.lineUsed !== lineName) hopCost += COST_PER_INTERCHANGE; const newCost = currentCost + hopCost; if (newCost < (visited.get(neighborId) ?? Infinity)) { visited.set(neighborId, newCost); let newPath = [...currentPath]; newPath.push({ stationId: neighborId, lineUsed: lineName }); queue.push({ id: neighborId, path: newPath, cost: newCost }); } } }); }); } if(iterations >= MAX_ITERATIONS) console.warn("Route finding reached max iterations."); return null; }
+
+    const sourceSelect = document.getElementById('sourceStation'); const destinationSelect = document.getElementById('destinationStation'); const findRouteBtn = document.getElementById('findRouteBtn'); const resultDiv = document.getElementById('result'); const routeSummaryDiv = document.getElementById('route-summary'); const errorDiv = document.getElementById('error-message'); const visualRouteContainer = document.getElementById('visualRouteContainer'); const visualRouteDiv = document.querySelector('#visualRouteContainer .route-line-visual');
+    function populateDropdowns() { const stationEntries = Object.entries(metroData.stations); stationEntries.sort(([, stationA], [, stationB]) => stationA.name.localeCompare(stationB.name)); sourceSelect.innerHTML = '<option value="">-- Select Station --</option>'; destinationSelect.innerHTML = '<option value="">-- Select Station --</option>'; stationEntries.forEach(([id, station]) => { const lineInfo = station.lines?.join(', ') || 'N/A'; const optionText = `${station.name} (${lineInfo})`; const option = document.createElement('option'); option.value = id; option.textContent = optionText; sourceSelect.appendChild(option.cloneNode(true)); destinationSelect.appendChild(option.cloneNode(true)); }); }
+
+    function displayRoute(routeInfo) {
+        try {
+            errorDiv.style.display = 'none'; routeSummaryDiv.innerHTML = ''; if(visualRouteDiv) visualRouteDiv.innerHTML = ''; if(visualRouteContainer) visualRouteContainer.style.display = 'none'; resultDiv.style.display = 'none';
+            if (!routeInfo || !routeInfo.path || !Array.isArray(routeInfo.path) || routeInfo.path.length === 0) { console.error("Invalid routeInfo", routeInfo); errorDiv.textContent = "Sorry, invalid route data."; errorDiv.style.display = 'block'; return; }
+            const sourceStation = getStationById(routeInfo.path[0]?.stationId); let destinationStationStep = routeInfo.path[routeInfo.path.length - 1];
+            const destinationStation = destinationStationStep ? getStationById(destinationStationStep.stationId) : null;
+            if (!sourceStation || !destinationStation) { console.error("Could not find start/end stations", routeInfo.path); errorDiv.textContent = "Error finding start/end stations."; errorDiv.style.display = 'block'; return; }
+
+            let summaryHTML = `<div class="route-header">Route Found!</div>`;
+            summaryHTML += `<p><strong>From:</strong> ${sourceStation.name || 'Unknown'}</p>`; summaryHTML += `<p><strong>To:</strong> ${destinationStation.name || 'Unknown'}</p>`; summaryHTML += `<p><strong>Distance:</strong> ~${routeInfo.distance ?? 'N/A'} km</p>`; summaryHTML += `<p><strong>Est. Time:</strong> ~${routeInfo.time ?? 'N/A'} minutes</p>`; summaryHTML += `<p><strong>Stations:</strong> ${routeInfo.stations ?? 'N/A'} stops <span class="approx">(Approx.)</span></p>`;
+            if (routeInfo.interchanges > 0) { let interchangePoints = new Set(); try { for (let i = 0; i < routeInfo.path.length - 1; i++) { const currentStep = routeInfo.path[i]; const nextStep = routeInfo.path[i + 1]; if (currentStep && nextStep && currentStep.stationId && nextStep.stationId) { if (nextStep.lineUsed && currentStep.lineUsed && nextStep.lineUsed !== currentStep.lineUsed) { const station = getStationById(currentStep.stationId); if(station) interchangePoints.add(station.name); } } } if(interchangePoints.size > 0) { summaryHTML += `<p><strong>Interchange Required at:</strong> ${Array.from(interchangePoints).join(', ')}</p>`; } else { summaryHTML += `<p><strong>Interchanges:</strong> ${routeInfo.interchanges}</p>`; } } catch (e) { summaryHTML += `<p><strong>Interchanges:</strong> Info unavailable</p>`; } } else { summaryHTML += `<p><strong>Interchanges:</strong> None</p>`; }
+
+            let fareText = `₹ ${routeInfo.fare} <span class="approx">(Approx.)</span>`;
+            summaryHTML += `<p><strong>Est. Fare:</strong> ${fareText}</p>`;
+
+            summaryHTML += `<h3>First & Last Train Timings:</h3>`;
+            summaryHTML += `<p><strong>First Train:</strong> Generally starts around <strong>5:00 AM</strong> (7:00 AM on Sundays).</p>`;
+            summaryHTML += `<p><strong>Last Train:</strong> Last train departure is usually around <strong>11:00 PM</strong>.</p>`;
+            summaryHTML += `<p class="platform-note">(<strong>Note:</strong> These are general timings. Exact times can vary. Please check the official BMRCL app for precise information.)</p>`;
+
+            summaryHTML += `<h3>Route Instructions:</h3><ul>`; let instructionAdded = false;
+            try { const firstHopStep = routeInfo.path.find((step, index) => index > 0 && step && step.lineUsed); if (firstHopStep) { const firstLine = firstHopStep.lineUsed; const firstStationId = routeInfo.path[0]?.stationId; if(firstStationId){ const firstDirection = getDirection(firstLine, firstStationId, firstHopStep.stationId); summaryHTML += `<li>Take the <strong>${firstLine || 'Unknown'} Line</strong> ${firstDirection}.</li>`; instructionAdded = true; } } for (let i = 0; i < routeInfo.path.length - 1; i++) { const currentStep = routeInfo.path[i]; const nextStep = routeInfo.path[i + 1]; if (!currentStep || !nextStep || !currentStep.stationId || !nextStep.stationId || !currentStep.lineUsed) { continue; } const currentStation = getStationById(currentStep.stationId); if (!currentStation) continue; if (nextStep.lineUsed && nextStep.lineUsed !== 'Walk' && currentStep.lineUsed !== nextStep.lineUsed) { const nextStationOnNewLine = getStationById(nextStep.stationId); if (nextStationOnNewLine) { const changeToLine = nextStep.lineUsed; const changeDirection = getDirection(changeToLine, currentStep.stationId, nextStep.stationId); summaryHTML += `<li>Alight at <strong>${currentStation.name}</strong> and change to the <strong>${changeToLine || 'Unknown'} Line</strong> ${changeDirection}.</li>`; instructionAdded = true; } } } if(!instructionAdded && routeInfo.path.length > 1) { const firstHopStep = routeInfo.path[1]; if(firstHopStep && firstHopStep.lineUsed != 'Walk'){ const line = firstHopStep.lineUsed; summaryHTML += `<li>Take the <strong>${line} Line</strong> towards the destination.</li>`; } } else if (routeInfo.path.length <= 1){ summaryHTML += `<li>You are already at your destination.</li>`; } } catch(e) { summaryHTML += `<li>Error generating detailed steps.</li>`; }
+            summaryHTML += `</ul>`;
+            summaryHTML += `<p class="platform-note">(Platform numbers vary, please check signs at the station)</p>`;
+            routeSummaryDiv.innerHTML = summaryHTML;
+
+            // Visual Route Display
+            if (visualRouteDiv && visualRouteContainer) {
+                visualRouteDiv.innerHTML = '';
+                let currentVisualLeft = 15, prevNodeCenter = currentVisualLeft;
+                routeInfo.path.forEach((step, index) => {
+                    const stationId = step.stationId;
+                    const station = getStationById(stationId);
+                    if (!station) return;
+
+                    const nodeLine = step.lineUsed;
+                    const lineClass = `line-${nodeLine || 'Grey'}`;
+                    let isVisualInterchange = false;
+
+                    const nextStep = routeInfo.path[index + 1];
+                    const nextLineUsed = nextStep?.lineUsed;
+
+                    if (nodeLine && nodeLine !== 'Walk' && nextLineUsed && nextLineUsed !== 'Walk' && nodeLine !== nextLineUsed) {
+                        isVisualInterchange = true;
+                    }
+
+                    const nodeDiv = document.createElement('div');
+                    nodeDiv.classList.add('station-node', lineClass);
+                    if (isVisualInterchange) nodeDiv.classList.add('interchange');
+
+                    const circleDiv = document.createElement('div');
+                    circleDiv.classList.add('node-circle');
+                    const nameDiv = document.createElement('div');
+                    nameDiv.classList.add('station-name');
+                    nameDiv.textContent = station.name;
+
+                    nodeDiv.appendChild(circleDiv);
+                    nodeDiv.appendChild(nameDiv);
+
+                    if (isVisualInterchange) {
+                        const interchangeTextDiv = document.createElement('div');
+                        interchangeTextDiv.classList.add('interchange-text');
+                        interchangeTextDiv.textContent = "Change Here";
+                        nodeDiv.appendChild(interchangeTextDiv);
+                    }
+
+                    visualRouteDiv.appendChild(nodeDiv);
+                    
+                    const nodeWidth = nodeDiv.offsetWidth || 70;
+                    const nodeCenter = currentVisualLeft + nodeWidth / 2;
+
+                    if (index > 0) {
+                        const segmentLine = step.lineUsed;
+                        const segmentLineClass = `line-${segmentLine || 'Grey'}`;
+                        const segmentDiv = document.createElement('div');
+                        segmentDiv.classList.add('line-segment', segmentLineClass);
+                        const segmentWidth = nodeCenter - prevNodeCenter;
+                        segmentDiv.style.width = `${Math.max(0, segmentWidth)}px`;
+                        segmentDiv.style.left = `${prevNodeCenter}px`;
+                        visualRouteDiv.appendChild(segmentDiv);
+                    }
+                    
+                    currentVisualLeft += nodeWidth + 20;
+                    prevNodeCenter = nodeCenter;
+                });
+                
+                visualRouteDiv.style.width = `${currentVisualLeft}px`;
+                visualRouteContainer.style.display = 'block';
+                visualRouteContainer.scrollLeft = 0;
+            }
+
+            resultDiv.style.display = 'block';
+        } catch (error) {
+            console.error("Error in displayRoute:", error);
+            errorDiv.textContent = "Error displaying route.";
+            errorDiv.style.display = 'block';
+            resultDiv.style.display = 'none';
+        }
+    }
+    findRouteBtn.addEventListener('click', () => { const sourceId = sourceSelect.value, destinationId = destinationSelect.value; if (!sourceId || !destinationId) { errorDiv.textContent = "Please select stations."; errorDiv.style.display = 'block'; resultDiv.style.display = 'none'; return; } if (sourceId === destinationId) { errorDiv.textContent = "Stations cannot be same."; errorDiv.style.display = 'block'; resultDiv.style.display = 'none'; return; } errorDiv.style.display = 'none'; resultDiv.style.display = 'none'; setTimeout(() => { try { const route = findShortestRoute(sourceId, destinationId); if (route) { displayRoute(route); } else { errorDiv.textContent = "Could not find a route."; errorDiv.style.display = 'block'; } } catch (e) { console.error("Error finding route:", e); errorDiv.textContent = "An unexpected error occurred."; errorDiv.style.display = 'block'; } }, 50); });
+    document.addEventListener('DOMContentLoaded', () => { populateDropdowns(); const faqQuestions = document.querySelectorAll('.faq-question'); faqQuestions.forEach(question => { question.addEventListener('click', () => { const answer = question.nextElementSibling; question.classList.toggle('active'); if (question.classList.contains('active')) { answer.style.maxHeight = answer.scrollHeight + 'px'; } else { answer.style.maxHeight = null; } }); }); });
+    </script>
+
+
+
+
+
+
+
+

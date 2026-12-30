@@ -1,0 +1,14 @@
+DirectoryIndex disabled
+RewriteEngine On
+RewriteBase /
+
+# Serve ads.txt directly
+RewriteCond %{REQUEST_URI} ^/ads\.txt$
+RewriteRule ^ads\.txt$ - [L]
+
+# Serve llms.txt directly
+RewriteCond %{REQUEST_URI} ^/llms\.txt$
+RewriteRule ^llms\.txt$ - [L]
+
+# Proxy everything else to Node.js (port 3001)
+RewriteRule ^(.*)?$ http://127.0.0.1:3001/$1 [P,L]

@@ -1,0 +1,223 @@
+<style>
+        /* style.css */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+        :root {
+            --metro-blue: #0033a0; --metro-purple: #800080; --metro-aqua: #00CCCC; --metro-red: #e41e26; --text-color: #333; --light-text: #555; --bg-color: #f4f7fc; --container-bg: #fff; --border-color: #ccc; --focus-ring: rgba(0, 86, 179, 0.15); --result-bg: #eef3fe; --result-border: #d6e4ff; --error-bg: #ffebee; --error-border: #e41e26; --form-wrapper-bg: #e9ecef;
+        }
+        html { height: 100%; }
+        body { font-family: 'Poppins', sans-serif, Arial, sans-serif; margin: 0; padding: 0; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; -webkit-text-size-adjust: 100%; display: flex; flex-direction: column; min-height: 100vh; }
+        .wrapper { flex: 1 0 auto; }
+        .container { max-width: 900px; width: 100%; margin: 0 auto; background-color: var(--container-bg); padding: 15px; border-radius: 0; box-shadow: none; box-sizing: border-box; }
+        h2 { color: var(--metro-blue); text-align: center; margin-bottom: 10px; font-weight: 600; font-size: 1.7em; margin-top: 15px; }
+        .description { text-align: center; margin-top: 0; margin-bottom: 20px; font-size: 0.9em; color: var(--light-text); }
+        .form-wrapper { background-color: var(--form-wrapper-bg); padding: 15px; border-radius: 8px; margin-bottom: 25px; border: 1px solid #dee2e6; }
+        .form-row { display: flex; flex-direction: column; gap: 15px; margin-bottom: 15px; }
+        .form-group { margin-bottom: 0; display: flex; flex-direction: column; width: 100%; }
+        label { margin-bottom: 5px; font-weight: 500; color: var(--light-text); font-size: 0.9em; }
+        select { padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 1rem; background-color: var(--container-bg); cursor: pointer; appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23007CB2%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 15px center; background-size: 10px auto; width: 100%; box-sizing: border-box; }
+        select:focus { outline: none; border-color: var(--metro-blue); box-shadow: 0 0 0 3px var(--focus-ring); }
+        .form-wrapper button { padding: 12px 20px; background-color: var(--metro-blue); color: white; border: none; border-radius: 6px; font-size: 1.05rem; cursor: pointer; transition: background-color 0.3s ease, transform 0.1s ease; display: block; width: 100%; max-width: 250px; margin: 10px auto 0 auto; font-weight: 500; box-sizing: border-box; }
+        .form-wrapper button:hover { background-color: #00227a; } .form-wrapper button:active { transform: scale(0.98); }
+        #result { margin-top: 25px; padding: 15px; background-color: var(--result-bg); border-left: 5px solid var(--metro-blue); border-radius: 8px; display: none; animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        #result h2 { margin-top: 0; color: var(--metro-blue); border-bottom: 1px solid var(--result-border); padding-bottom: 8px; margin-bottom: 15px; font-size: 1.3em; }
+        #route-summary { font-size: 0.95em; } #route-summary h3 { font-size: 1.1em; color: var(--metro-blue); margin-top: 20px; margin-bottom: 10px; } #route-summary p { margin-bottom: 8px; color: var(--text-color); } #route-summary p strong { color: var(--metro-blue); font-weight: 500; margin-right: 5px; } #route-summary span.approx { font-size: 0.9em; font-style: italic; color: var(--light-text); margin-left: 3px; } #route-summary .route-header { font-size: 1.2em; font-weight: 600; text-align: center; margin-bottom: 15px; color: var(--metro-red); } #route-summary ul { list-style: decimal; padding-left: 25px; margin-top: 10px; } #route-summary li { margin-bottom: 10px; padding-left: 5px; } #route-summary .platform-note { font-style: italic; color: var(--light-text); font-size: 0.85em; margin-top: 15px; text-align: center; } #route-summary .disclaimer { font-size: 0.85em; color: var(--metro-red); margin-top: 15px; border-top: 1px dashed #ffcdd2; padding-top: 10px; font-weight: 500; }
+        #visualRouteContainer { margin-top: 30px; padding: 0; border: 1px solid #e0e0e0; border-radius: 8px; background-color: var(--container-bg); overflow-x: auto; overflow-y: hidden; position: relative; min-height: 150px; box-sizing: border-box; -webkit-overflow-scrolling: touch; }
+        #visualRouteContainer h3 { padding: 15px 15px 10px 15px; margin: 0; color: var(--metro-blue); font-size: 1.2em; border-bottom: 1px solid var(--result-border); background-color: var(--container-bg); }
+        .route-line-visual { display: inline-flex; align-items: flex-start; position: relative; height: 100px; padding: 20px 15px 10px 15px; box-sizing: border-box; min-width: 100%; }
+        .station-node { display: inline-flex; flex-direction: column; align-items: center; text-align: center; margin: 0 10px; position: relative; z-index: 2; min-width: 60px; }
+        .node-circle { width: 16px; height: 16px; border-radius: 50%; background-color: #ccc; border: 2px solid white; box-shadow: 0 0 0 2px #ccc; margin-bottom: 8px; position: relative; z-index: 2; flex-shrink: 0; }
+        .station-name { font-size: 0.75em; white-space: normal; max-width: 70px; line-height: 1.2; font-weight: 400; color: #555; word-wrap: break-word; }
+        .station-node.line-Purple .node-circle { background-color: var(--metro-purple); box-shadow: 0 0 0 2px var(--metro-purple);}
+        .station-node.line-Aqua .node-circle { background-color: var(--metro-aqua); box-shadow: 0 0 0 2px var(--metro-aqua);}
+        .station-node.interchange .node-circle { transform: scale(1.5); background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"%23ffffff\"><path d=\"M16.01 11H4v2h12.01v3L20 12l-3.99-4v3zM8 19h12v-2H8v-3l-4 4 4 4v-3z\"/></svg>'); background-size: 65%; background-repeat: no-repeat; background-position: center; background-color: #ffa500 !important; box-shadow: 0 0 0 2px #ffa500 !important; }
+        .station-node.interchange .station-name { font-weight: 600; color: #cc8400; margin-top: 2px; }
+        .interchange-text { font-size: 0.7em; color: #ffa500; font-weight: bold; display: block; margin-top: -5px; }
+        .line-segment { position: absolute; height: 5px; background-color: #ccc; top: 30px; transform: translateY(-50%); z-index: 1; border-radius: 3px; }
+        .line-segment.line-Purple { background-color: var(--metro-purple); }
+        .line-segment.line-Aqua { background-color: var(--metro-aqua); }
+        .error { color: var(--error-border); font-weight: 500; margin-top: 15px; text-align: center; padding: 8px; background-color: var(--error-bg); border: 1px solid var(--error-border); border-radius: 5px; display: none; }
+        footer { flex-shrink: 0; text-align: center; padding: 25px 15px; font-size: 0.9em; background-color: var(--bg-color); color: var(--text-color); width: 100%; box-sizing: border-box; border-top: 1px solid #dee2e6; }
+        .faq-section { text-align: left; max-width: 900px; margin: 30px auto; }
+        .faq-section h2 { color: var(--metro-blue); text-align: center; margin-bottom: 25px; font-size: 1.8em; font-weight: 600; }
+        .faq-container { display: flex; flex-direction: column; gap: 12px; }
+        .faq-item { background-color: #ffffff; border-radius: 8px; border: 1px solid var(--result-border); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); overflow: hidden; }
+        .faq-question { background-color: transparent; border: none; padding: 15px 20px; width: 100%; text-align: left; color: #00227a; font-size: 1.05em; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: 'Poppins', sans-serif; }
+        .faq-question::after { content: '+'; font-size: 1.6em; font-weight: 300; color: var(--metro-blue); transition: transform 0.3s ease; }
+        .faq-question.active::after { content: '−'; transform: rotate(180deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease-out; background-color: #fdfdff; }
+        .faq-answer p { padding: 0 20px 20px 20px; margin: 0; color: var(--light-text); font-size: 0.95em; line-height: 1.7; border-top: 1px solid #eef3fe; padding-top: 15px; }
+        .faq-answer p a { color: var(--metro-blue); text-decoration: none; font-weight: 500; } .faq-answer p a:hover { text-decoration: underline; } .faq-answer p strong { color: var(--metro-blue); }
+        .disclaimer-para { text-align: center; font-size: 0.85em; max-width: 900px; margin: 0 auto; padding-top: 15px; border-top: 1px solid #dee2e6; color: #6c757d; }
+        @media (min-width: 768px) { body { padding: 15px 0 0 0; } .container { padding: 20px 30px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1); margin: 15px auto 0 auto; } h1 { font-size: 1.8em; } .description { font-size: 0.95em; } .form-row { flex-direction: row; } .form-group { flex-grow: 1; } .form-wrapper button { width: auto; max-width: none; margin: 0 auto; } #result { padding: 20px; border-left-width: 6px; } #result h2 { font-size: 1.4em; } }
+    </style>
+
+
+
+
+
+
+ <div class="wrapper">
+        <div class="container">
+
+            <h2>Pune Metro Route Finder</h2>
+            
+            <div class="form-wrapper">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sourceStation">Source Station:</label>
+                        <select id="sourceStation" name="sourceStation"><option value="">-- Select Station --</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="destinationStation">Destination Station:</label>
+                        <select id="destinationStation" name="destinationStation"><option value="">-- Select Station --</option></select>
+                    </div>
+                </div>
+                <button id="findRouteBtn">Find Route</button>
+            </div>
+
+            <div id="error-message" class="error"></div>
+
+            <div id="result">
+                <h2>Journey Details</h2>
+                <div id="route-summary"></div>
+                <div id="visualRouteContainer" style="display: none;">
+                    <h3>Visual Route:</h3>
+                    <div class="route-line-visual"></div>
+                </div>
+            </div>
+
+
+
+
+
+
+
+<script>
+    const metroData = {
+        stations: {
+            "pcmc": { name: "PCMC Bhavan", lines: ["Purple"] },
+            "santtukaram": { name: "Sant Tukaram Nagar", lines: ["Purple"] },
+            "bhosari": { name: "Bhosari (Nashik Phata)", lines: ["Purple"] },
+            "kasarwadi": { name: "Kasarwadi", lines: ["Purple"] },
+            "phugewadi": { name: "Phugewadi", lines: ["Purple"] },
+            "dapodi": { name: "Dapodi", lines: ["Purple"] },
+            "bopodi": { name: "Bopodi", lines: ["Purple"] },
+            "khadki": { name: "Khadki", lines: ["Purple"] },
+            "rangeroad": { name: "Range Hill", lines: ["Purple"] },
+            "shivajinagar": { name: "Shivaji Nagar", lines: ["Purple"] },
+            "civilcourt": { name: "Civil Court", lines: ["Purple", "Aqua"] },
+            "budhwarpeth": { name: "Budhwar Peth", lines: ["Purple"] },
+            "mandai": { name: "Mandai", lines: ["Purple"] },
+            "swargate": { name: "Swargate", lines: ["Purple"] },
+            "vanaz": { name: "Vanaz", lines: ["Aqua"] },
+            "anandsnagar": { name: "Anand Nagar", lines: ["Aqua"] },
+            "idealcolony": { name: "Ideal Colony", lines: ["Aqua"] },
+            "nalstop": { name: "Nal Stop", lines: ["Aqua"] },
+            "garwarecollege": { name: "Garware College", lines: ["Aqua"] },
+            "deccangymkhana": { name: "Deccan Gymkhana", lines: ["Aqua"] },
+            "chhatrapatisambhajirajeudy": { name: "Chhatrapati Sambhaji Udyan", lines: ["Aqua"] },
+            "pmc": { name: "PMC", lines: ["Aqua"] },
+            "mangaldasroad": { name: "Mangalwar Peth", lines: ["Aqua"] },
+            "punerailway": { name: "Pune Railway Station", lines: ["Aqua"] },
+            "rubyhallclinic": { name: "Ruby Hall Clinic", lines: ["Aqua"] },
+            "bundgarden": { name: "Bund Garden", lines: ["Aqua"] },
+            "yerawada": { name: "Yerawada", lines: ["Aqua"] },
+            "kalyaninagar": { name: "Kalyani Nagar", lines: ["Aqua"] },
+            "ramwadi": { name: "Ramwadi", lines: ["Aqua"] }
+        },
+        lines: {
+            "Purple": {
+                color: "#800080",
+                stations: ["pcmc", "santtukaram", "bhosari", "kasarwadi", "phugewadi", "dapodi", "bopodi", "khadki", "rangeroad", "shivajinagar", "civilcourt", "budhwarpeth", "mandai", "swargate"],
+                terminals: ["pcmc", "swargate"]
+            },
+            "Aqua": {
+                color: "#00CCCC",
+                stations: ["vanaz", "anandsnagar", "idealcolony", "nalstop", "garwarecollege", "deccangymkhana", "chhatrapatisambhajirajeudy", "pmc", "civilcourt", "mangaldasroad", "punerailway", "rubyhallclinic", "bundgarden", "yerawada", "kalyaninagar", "ramwadi"],
+                terminals: ["vanaz", "ramwadi"]
+            }
+        }
+    };
+    function getStationById(id) { return metroData.stations[id]; } function getLineByName(name) { return metroData.lines[name]; } function getDirection(lineName, startStationId, nextStationId) { if (!lineName || !startStationId || !nextStationId) return ""; const line = getLineByName(lineName); if (!line?.stations || !line.terminals || line.terminals.length < 2) return `Towards end of ${lineName} Line`; const startIndex = line.stations.indexOf(startStationId); const nextIndex = line.stations.indexOf(nextStationId); if (startIndex === -1 || nextIndex === -1) return `Towards end of ${lineName} Line`; const targetTerminalId = (nextIndex > startIndex) ? line.terminals[1] : line.terminals[0]; const targetTerminal = getStationById(targetTerminalId); return targetTerminal ? `Towards ${targetTerminal.name}` : `Towards end of ${lineName} Line`; }
+    function calculateFare(path) { if (!path || path.length <= 1) return { fare: 0 }; const hopCount = path.length - 1; if (hopCount <= 0) return { fare: 0 }; if (hopCount <= 2) return { fare: 10 }; if (hopCount <= 5) return { fare: 20 }; if (hopCount <= 12) return { fare: 30 }; return { fare: 40 }; }
+    function calculateTime(path) { const timePerStationHop = 2, timePerInterchange = 3; let totalTime = 0, interchanges = countInterchanges(path).interchanges; if (!path || path.length <= 1) return 0; totalTime = (path.length - 1) * timePerStationHop + interchanges * timePerInterchange; return Math.round(totalTime); }
+    function calculateDistance(path) { const avgDistancePerStation = 1.2; let totalDistance = 0; if (!path || path.length <= 1) return "0.0"; totalDistance = (path.length - 1) * avgDistancePerStation; return totalDistance.toFixed(1); }
+    function countInterchanges(path) { let interchanges = 0; if (!path || path.length <= 1) return { interchanges: 0 }; for (let i = 1; i < path.length - 1; i++) { if (path[i].lineUsed !== path[i + 1].lineUsed) interchanges++; } return { interchanges }; }
+    function findShortestRoute(startId, endId) { if (!startId || !endId || startId === endId) return null; let queue = [{ id: startId, path: [{ stationId: startId, lineUsed: getStationById(startId).lines[0] }], cost: 0 }]; let visited = new Map(); visited.set(startId, 0); const COST_PER_HOP = 1, COST_PER_INTERCHANGE = 5; while (queue.length > 0) { queue.sort((a, b) => a.cost - b.cost); let current = queue.shift(); let currentStationId = current.id, currentPath = current.path, currentCost = current.cost; let lastStep = currentPath[currentPath.length - 1]; if (currentStationId === endId) { const finalPath = currentPath; const fareInfo = calculateFare(finalPath); const finalTime = calculateTime(finalPath); const finalDistance = calculateDistance(finalPath); const stationCount = finalPath.length - 1; return { path: finalPath, stations: Math.max(0, stationCount), interchanges: countInterchanges(finalPath).interchanges, fare: fareInfo.fare, time: finalTime, distance: finalDistance }; } if (currentCost > (visited.get(currentStationId) ?? Infinity)) continue; let currentStationData = getStationById(currentStationId); if (!currentStationData) continue; currentStationData.lines?.forEach(lineName => { const line = getLineByName(lineName); if (!line?.stations) return; const stationIndex = line.stations.indexOf(currentStationId); if (stationIndex === -1) return; [stationIndex - 1, stationIndex + 1].forEach(neighborIndex => { if (neighborIndex >= 0 && neighborIndex < line.stations.length) { const neighborId = line.stations[neighborIndex]; let hopCost = COST_PER_HOP; if (lastStep.lineUsed && lastStep.lineUsed !== lineName) hopCost += COST_PER_INTERCHANGE; const newCost = currentCost + hopCost; if (newCost < (visited.get(neighborId) ?? Infinity)) { visited.set(neighborId, newCost); let newPath = [...currentPath, { stationId: neighborId, lineUsed: lineName }]; queue.push({ id: neighborId, path: newPath, cost: newCost }); } } }); }); } return null; }
+    
+    const sourceSelect = document.getElementById('sourceStation'); const destinationSelect = document.getElementById('destinationStation'); const findRouteBtn = document.getElementById('findRouteBtn'); const resultDiv = document.getElementById('result'); const routeSummaryDiv = document.getElementById('route-summary'); const errorDiv = document.getElementById('error-message'); const visualRouteContainer = document.getElementById('visualRouteContainer'); const visualRouteDiv = document.querySelector('#visualRouteContainer .route-line-visual');
+    function populateDropdowns() { const stationEntries = Object.entries(metroData.stations); stationEntries.sort(([, stationA], [, stationB]) => stationA.name.localeCompare(stationB.name)); sourceSelect.innerHTML = '<option value="">-- Select Station --</option>'; destinationSelect.innerHTML = '<option value="">-- Select Station --</option>'; stationEntries.forEach(([id, station]) => { const lineInfo = station.lines.join(', '); const optionText = `${station.name} (${lineInfo})`; const option = document.createElement('option'); option.value = id; option.textContent = optionText; sourceSelect.appendChild(option.cloneNode(true)); destinationSelect.appendChild(option.cloneNode(true)); }); }
+    
+    function displayRoute(routeInfo) {
+        try {
+            errorDiv.style.display = 'none'; routeSummaryDiv.innerHTML = ''; if(visualRouteDiv) visualRouteDiv.innerHTML = ''; if(visualRouteContainer) visualRouteContainer.style.display = 'none'; resultDiv.style.display = 'none';
+            if (!routeInfo || !routeInfo.path || routeInfo.path.length === 0) { errorDiv.textContent = "Invalid route data."; errorDiv.style.display = 'block'; return; }
+            const sourceStation = getStationById(routeInfo.path[0].stationId); const destinationStation = getStationById(routeInfo.path[routeInfo.path.length-1].stationId);
+            if (!sourceStation || !destinationStation) { errorDiv.textContent = "Error finding start/end stations."; errorDiv.style.display = 'block'; return; }
+
+            let summaryHTML = `<div class="route-header">Route Found!</div>`;
+            summaryHTML += `<p><strong>From:</strong> ${sourceStation.name}</p>`;
+            summaryHTML += `<p><strong>To:</strong> ${destinationStation.name}</p>`;
+            summaryHTML += `<p><strong>Distance:</strong> ~${routeInfo.distance} km</p>`;
+            summaryHTML += `<p><strong>Est. Time:</strong> ~${routeInfo.time} minutes</p>`;
+            summaryHTML += `<p><strong>Stations:</strong> ${routeInfo.stations} stops</p>`;
+            if (routeInfo.interchanges > 0) { summaryHTML += `<p><strong>Interchanges:</strong> ${routeInfo.interchanges} (at Civil Court)</p>`; } else { summaryHTML += `<p><strong>Interchanges:</strong> None (Direct Route)</p>`; }
+            summaryHTML += `<p><strong>Est. Fare:</strong> ₹ ${routeInfo.fare} <span class="approx">(Approx.)</span></p>`;
+            
+            summaryHTML += `<h3>First & Last Train Timings:</h3>`;
+            summaryHTML += `<p><strong>First Train:</strong> Generally starts around <strong>6:00 AM</strong>.</p>`;
+            summaryHTML += `<p><strong>Last Train:</strong> Last train departure is usually around <strong>10:00 PM</strong>.</p>`;
+            summaryHTML += `<p class="platform-note">(<strong>Note:</strong> These are general timings. Please check the official Maha Metro app for precise information for your source station.)</p>`;
+
+            summaryHTML += `<h3>Route Instructions:</h3><ul>`;
+            const firstStep = routeInfo.path[0]; const secondStep = routeInfo.path[1];
+            const firstDirection = getDirection(firstStep.lineUsed, firstStep.stationId, secondStep.stationId);
+            summaryHTML += `<li>Board the <strong>${firstStep.lineUsed} Line</strong> train ${firstDirection}.</li>`;
+            
+            let lastLine = firstStep.lineUsed;
+            for (let i = 1; i < routeInfo.path.length; i++) {
+                const currentStep = routeInfo.path[i];
+                if (currentStep.lineUsed !== lastLine) {
+                    const interchangeStation = getStationById(routeInfo.path[i-1].stationId);
+                    const nextStationOnNewLine = getStationById(currentStep.stationId);
+                    const changeDirection = getDirection(currentStep.lineUsed, interchangeStation.id, nextStationOnNewLine.id);
+                    summaryHTML += `<li>Alight at <strong>${interchangeStation.name}</strong> and change to the <strong>${currentStep.lineUsed} Line</strong> ${changeDirection}.</li>`;
+                    lastLine = currentStep.lineUsed;
+                }
+            }
+            summaryHTML += `<li>Alight at your destination, <strong>${destinationStation.name}</strong>.</li>`;
+            summaryHTML += `</ul>`;
+            summaryHTML += `<p class="platform-note">(Platform numbers vary, please check signs at the station)</p>`;
+            routeSummaryDiv.innerHTML = summaryHTML;
+
+            if (visualRouteDiv && visualRouteContainer) {
+                visualRouteDiv.innerHTML = ''; let currentVisualLeft = 15, prevNodeCenter = currentVisualLeft;
+                routeInfo.path.forEach((step, index) => {
+                    const station = getStationById(step.stationId); if (!station) return;
+                    const nodeLine = step.lineUsed; const lineClass = `line-${nodeLine}`;
+                    const isInterchange = station.lines.length > 1 && index > 0 && index < routeInfo.path.length-1 && routeInfo.path[index-1].lineUsed !== routeInfo.path[index+1].lineUsed;
+                    const nodeDiv = document.createElement('div'); nodeDiv.classList.add('station-node', lineClass);
+                    if (isInterchange) nodeDiv.classList.add('interchange');
+                    nodeDiv.innerHTML = `<div class="node-circle"></div><div class="station-name">${station.name}</div>`;
+                    if (isInterchange) nodeDiv.innerHTML += `<div class="interchange-text">Change Here</div>`;
+                    visualRouteDiv.appendChild(nodeDiv);
+                    const nodeWidth = nodeDiv.offsetWidth || 70; const nodeCenter = currentVisualLeft + nodeWidth / 2;
+                    if (index > 0) {
+                        const segmentLine = step.lineUsed; const segmentLineClass = `line-${segmentLine}`;
+                        const segmentDiv = document.createElement('div'); segmentDiv.classList.add('line-segment', segmentLineClass);
+                        const segmentWidth = nodeCenter - prevNodeCenter;
+                        segmentDiv.style.width = `${Math.max(0, segmentWidth)}px`; segmentDiv.style.left = `${prevNodeCenter}px`;
+                        visualRouteDiv.appendChild(segmentDiv);
+                    }
+                    currentVisualLeft += nodeWidth + 20; prevNodeCenter = nodeCenter;
+                });
+                visualRouteDiv.style.width = `${currentVisualLeft}px`;
+                visualRouteContainer.style.display = 'block'; visualRouteContainer.scrollLeft = 0;
+            }
+            resultDiv.style.display = 'block';
+        } catch (error) { console.error("Error in displayRoute:", error); errorDiv.textContent = "Error displaying route."; errorDiv.style.display = 'block'; resultDiv.style.display = 'none'; }
+    }
+    findRouteBtn.addEventListener('click', () => { const sourceId = sourceSelect.value, destinationId = destinationSelect.value; if (!sourceId || !destinationId) { errorDiv.textContent = "Please select stations."; errorDiv.style.display = 'block'; resultDiv.style.display = 'none'; return; } if (sourceId === destinationId) { errorDiv.textContent = "Stations cannot be same."; errorDiv.style.display = 'block'; resultDiv.style.display = 'none'; return; } errorDiv.style.display = 'none'; resultDiv.style.display = 'none'; setTimeout(() => { try { const route = findShortestRoute(sourceId, destinationId); if (route) { displayRoute(route); } else { errorDiv.textContent = "Could not find a route."; errorDiv.style.display = 'block'; } } catch (e) { console.error("Error finding route:", e); errorDiv.textContent = "An unexpected error occurred."; errorDiv.style.display = 'block'; } }, 50); });
+    document.addEventListener('DOMContentLoaded', () => { populateDropdowns(); const faqQuestions = document.querySelectorAll('.faq-question'); faqQuestions.forEach(question => { question.addEventListener('click', () => { const answer = question.nextElementSibling; question.classList.toggle('active'); if (question.classList.contains('active')) { answer.style.maxHeight = answer.scrollHeight + 'px'; } else { answer.style.maxHeight = null; } }); }); });
+    </script>

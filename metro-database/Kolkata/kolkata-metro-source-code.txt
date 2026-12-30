@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kolkata Metro Route Finder</title>
+    <style>
+        /* --- Base Styles (No Changes to original design) --- */
+        :root { font-size: 16px; }
+        body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; line-height: 1.6; margin: 0; padding: 0; background-color: #f8f9fa; color: #212529; display: flex; flex-direction: column; min-height: 100vh; font-size: 1rem; }
+        .container { width: 90%; max-width: 850px; margin: 20px auto; background: #ffffff; padding: 25px 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); flex-grow: 1; box-sizing: border-box; }
+        h2 { text-align: center; color: #343a40; margin-top: 0; margin-bottom: 30px; font-size: 2em; font-weight: 600; }
+        .input-section { background-color: #eef7ff; padding: 20px 25px; border-radius: 8px; margin-bottom: 30px; border: 1px solid #cfe7ff; }
+        .controls { display: flex; flex-wrap: wrap; gap: 25px; margin-bottom: 20px; }
+        .control-group { display: flex; flex-direction: column; flex-grow: 1; flex-basis: 220px; min-width: 180px; }
+        .control-group label { font-weight: 600; margin-bottom: 8px; color: #495057; font-size: 0.95em; }
+        .control-group select { width: 100%; padding: 12px 15px; border: 1px solid #ced4da; border-radius: 5px; box-sizing: border-box; background-color: #fff; font-size: 1em; cursor: pointer; -webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: url('data:image/svg+xml;utf8,<svg fill="%23495057" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>'); background-repeat: no-repeat; background-position: right 10px center; background-size: 20px; }
+        .control-group select:focus { border-color: #80bdff; outline: 0; box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); }
+        .button-container { text-align: center; margin-top: 10px; margin-bottom: 0; }
+        .button-container button { padding: 12px 35px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1.1em; font-weight: 500; transition: background-color 0.2s ease, transform 0.1s ease; display: inline-block; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); }
+        .button-container button:hover { background-color: #0056b3; }
+        .button-container button:active { transform: scale(0.98); box-shadow: none; }
+        #results { margin-top: 25px; padding: 20px; background-color: #e9ecef; border-left: 5px solid #007bff; border-radius: 5px; font-size: 0.95em; }
+        #results h2 { margin-top: 0; margin-bottom: 15px; color: #0056b3; font-size: 1.3em; font-weight: 600; }
+        #results p { margin: 10px 0; }
+        #results strong { color: #343a40; font-weight: 600; }
+        .interchange-info { background-color: #fff3cd; border: 1px solid #ffeeba; color: #856404; padding: 15px; margin-top: 15px; border-radius: 5px; }
+        .interchange-info strong { color: #c0392b; }
+        .interchange-info p { margin: 5px 0; }
+        #route-visual { margin-top: 35px; padding: 20px; background-color: #f1f1f1; border-radius: 8px; overflow-x: auto; overflow-y: hidden; white-space: nowrap; -webkit-overflow-scrolling: touch; transform: translateZ(0); cursor: grab; border: 1px solid #e0e0e0; min-height: 90px; }
+        #route-visual:active { cursor: grabbing; }
+        .route-line { display: inline-flex; align-items: center; position: relative; min-height: 70px; padding-bottom: 15px; }
+        .station-point { display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; margin: 0 12px; min-width: 85px; flex-shrink: 0; }
+        .station-circle { width: 18px; height: 18px; border-radius: 50%; border: 3px solid #adb5bd; background-color: white; z-index: 2; position: relative; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+        .station-name { font-size: 0.85em; margin-top: 8px; color: #495057; white-space: normal; line-height: 1.3; }
+        .station-point:not(:last-child)::after { content: ''; position: absolute; top: 8px; left: calc(50% + 12px); width: calc(100% - 18px + 24px); height: 3px; background-color: #ced4da; z-index: 1; }
+        .interchange .station-circle { width: 22px; height: 22px; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23343a40"><path d="M16.01 11H4v2h12.01v3L20 12l-3.99-4v3zM9 3L5 7l4 4V8h7v2h-7v3l-4-4 4-4V3z"/></svg>'); background-size: 60%; background-repeat: no-repeat; background-position: center; border: 3px solid #f39c12; background-color: #f1c40f !important; }
+        .interchange.station-point:not(:last-child)::after { top: 10px; left: calc(50% + 12px); width: calc(100% - 22px + 24px); }
+        .interchange .station-name { font-weight: 600; color: #c0392b; }
+        .interchange .station-name::after { content: " (Change)"; display: block; font-size: 0.9em; font-style: italic; margin-top: 2px; }
+        .Blue .station-circle { border-color: #007FFF; background-color: #007FFF; }
+        .Blue.station-point:not(:last-child)::after { background-color: #007FFF; }
+        .Green .station-circle { border-color: #008000; background-color: #008000; }
+        .Green.station-point:not(:last-child)::after { background-color: #008000; }
+        .Purple .station-circle { border-color: #800080; background-color: #800080; }
+        .Purple.station-point:not(:last-child)::after { background-color: #800080; }
+        #route-visual .placeholder-text { text-align: center; width: 100%; color: #6c757d; padding: 10px 0; font-size: 0.9em; }
+        
+        /* --- NEW FAQ and Footer Styling --- */
+        footer { background-color: #f8f9fa; color: #343a40; text-align: left; padding: 30px 15px; font-size: 0.9em; margin-top: auto; border-top: 1px solid #dee2e6;}
+        .disclaimer-para { text-align: center; font-size: 0.85em; margin: 25px auto 0 auto; max-width: 850px; padding-top: 15px; border-top: 1px solid #dee2e6; color: #6c757d; }
+        .faq-section { max-width: 850px; margin: 0 auto 20px auto; }
+        .faq-section h2 { color: #343a40; text-align: center; margin-bottom: 25px; font-size: 1.8em; font-weight: 600; }
+        .faq-container { display: flex; flex-direction: column; gap: 12px; }
+        .faq-item { background-color: #ffffff; border-radius: 8px; border: 1px solid #e9ecef; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); overflow: hidden; }
+        .faq-question { background-color: transparent; border: none; padding: 15px 20px; width: 100%; text-align: left; color: #0056b3; font-size: 1.05em; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: inherit; }
+        .faq-question::after { content: '+'; font-size: 1.6em; font-weight: 300; color: #007bff; transition: transform 0.3s ease; }
+        .faq-question.active::after { content: '−'; transform: rotate(180deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease-out; background-color: #fdfdff; }
+        .faq-answer p { padding: 0 20px 20px 20px; margin: 0; color: #495057; font-size: 0.95em; line-height: 1.7; border-top: 1px solid #eef7ff; padding-top: 15px; }
+        .faq-answer p strong { color: #0056b3; }
+        
+        @media (max-width: 992px) { .container { width: 92%; padding: 20px 25px; } h1 { font-size: 1.8em; } .input-section { padding: 20px; } }
+        @media (max-width: 768px) { .container { width: 95%; padding: 20px; } h1 { font-size: 1.7em; } .controls { gap: 20px; } .control-group { flex-basis: 200px; } .button-container button { padding: 11px 30px; font-size: 1.05em; } #route-visual { margin-top: 30px; padding: 15px; } .station-point { margin: 0 10px; min-width: 80px; } .station-name { font-size: 0.8em; } .station-point:not(:last-child)::after { left: calc(50% + 10px); width: calc(100% - 18px + 20px); } .interchange.station-point:not(:last-child)::after { left: calc(50% + 10px); width: calc(100% - 22px + 20px); } .input-section { padding: 15px 20px; } }
+        @media (max-width: 600px) { body { font-size: 0.95rem; } .container { width: 100%; padding: 15px; border-radius: 0; margin: 0; box-shadow: none; min-height: calc(100vh - 50px); } h1 { font-size: 1.5em; margin-bottom: 20px;} .input-section { padding: 15px; margin-bottom: 25px; border-left: none; border-right: none; border-radius: 0; } .controls { gap: 15px; margin-bottom: 15px; } .control-group { flex-basis: 100%; min-width: unset; } .control-group label { font-size: 0.9em; margin-bottom: 5px; } .control-group select { padding: 10px 12px; font-size: 0.95em; background-position: right 8px center; } .button-container { margin-top: 15px; } .button-container button { padding: 12px 25px; font-size: 1em; width: 80%; max-width: 300px; } #results { padding: 15px; font-size: 0.9em; } #results h2 { font-size: 1.2em; margin-bottom: 10px; } #results p { margin: 8px 0; } .interchange-info { padding: 12px; margin-top: 12px; } #route-visual { padding: 15px 10px; margin-top: 25px; border-left: none; border-right: none; border-radius: 0; min-height: 80px; } .route-line { min-height: 65px; padding-bottom: 10px;} .station-point { margin: 0 8px; min-width: 70px; } .station-circle { width: 16px; height: 16px; border-width: 2px;} .interchange .station-circle { width: 20px; height: 20px; border-width: 2px; } .station-name { font-size: 0.75em; margin-top: 6px; } .station-point:not(:last-child)::after { top: 7px; height: 2px; left: calc(50% + 8px); width: calc(100% - 16px + 16px); } .interchange.station-point:not(:last-child)::after { top: 9px; left: calc(50% + 8px); width: calc(100% - 20px + 16px); } .interchange .station-name::after { font-size: 0.85em;} footer { padding: 15px 10px; font-size: 0.85em; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+        <h2>Kolkata Metro Route Finder</h2>
+
+        <div class="input-section">
+            <div class="controls">
+                <div class="control-group">
+                    <label for="source">Source Station:</label>
+                    <select id="source"></select>
+                </div>
+                <div class="control-group">
+                    <label for="destination">Destination Station:</label>
+                    <select id="destination"></select>
+                </div>
+            </div>
+            <div class="button-container">
+                <button id="findRouteBtn">Find Route</button>
+            </div>
+        </div>
+
+        <div id="results">
+            <h2>Route Information</h2>
+            <p>Please select source and destination stations and click "Find Route".</p>
+        </div>
+
+        <div id="route-visual">
+             <!-- Placeholder/Route will be added here by JS -->
+        </div>
+    </div>
+
+
+<script>
+        // --- Metro Data (Kolkata Metro - No changes to original data logic) ---
+        const finalStations = { 'DAK': { name: 'Dakshineswar', lines: ['Blue'], id: 'DAK' }, 'BAR': { name: 'Baranagar', lines: ['Blue'], id: 'BAR' }, 'NOM': { name: 'Noapara', lines: ['Blue'], id: 'NOM' }, 'DUM': { name: 'Dum Dum', lines: ['Blue'], id: 'DUM' }, 'BEL': { name: 'Belgachia', lines: ['Blue'], id: 'BEL' }, 'SHY': { name: 'Shyambazar', lines: ['Blue'], id: 'SHY' }, 'SHO': { name: 'Shobhabazar Sutanuti', lines: ['Blue'], id: 'SHO' }, 'GIR': { name: 'Girish Park', lines: ['Blue'], id: 'GIR' }, 'MGT': { name: 'Mahatma Gandhi Road', lines: ['Blue'], id: 'MGT' }, 'CST': { name: 'Central', lines: ['Blue'], id: 'CST' }, 'CHD': { name: 'Chandni Chowk', lines: ['Blue'], id: 'CHD' }, 'ESP': { name: 'Esplanade', lines: ['Blue', 'Green', 'Purple'], id: 'ESP', interchange: true }, 'PAR': { name: 'Park Street', lines: ['Blue'], id: 'PAR' }, 'MAI': { name: 'Maidan', lines: ['Blue'], id: 'MAI' }, 'NET': { name: 'Netaji Bhavan', lines: ['Blue'], id: 'NET' }, 'JBP': { name: 'Jatin Das Park', lines: ['Blue'], id: 'JBP' }, 'KAL': { name: 'Kalighat', lines: ['Blue'], id: 'KAL' }, 'RBS': { name: 'Rabindra Sarobar', lines: ['Blue'], id: 'RBS' }, 'MAH': { name: 'Mahanayak Uttam Kumar', lines: ['Blue'], id: 'MAH' }, 'NKT': { name: 'Netaji', lines: ['Blue'], id: 'NKT' }, 'MST': { name: 'Masterda Surya Sen', lines: ['Blue'], id: 'MST' }, 'GIT': { name: 'Gitanjali', lines: ['Blue'], id: 'GIT' }, 'KSB': { name: 'Kavi Subhash', lines: ['Blue', 'Purple'], id: 'KSB', interchange: true }, 'SLS': { name: 'Salt Lake Sector V', lines: ['Green'], id: 'SLS' }, 'KAR': { name: 'Karunamoyee', lines: ['Green'], id: 'KAR' }, 'CNT': { name: 'Central Park', lines: ['Green'], id: 'CNT' }, 'CTY': { name: 'City Center', lines: ['Green'], id: 'CTY' }, 'BNG': { name: 'Bengal Chemical', lines: ['Green'], id: 'BNG' }, 'SLS2': { name: 'Salt Lake Stadium', lines: ['Green'], id: 'SLS2' }, 'PHU': { name: 'Phoolbagan', lines: ['Green'], id: 'PHU' }, 'SDL': { name: 'Sealdah', lines: ['Green'], id: 'SDL', interchange: true }, 'MAHAK': { name: 'Mahakaran', lines: ['Green'], id: 'MAHAK'}, 'HWH': { name: 'Howrah Station', lines: ['Green'], id: 'HWH' }, 'HOW': { name: 'Howrah Maidan', lines: ['Green'], id: 'HOW' }, 'JOK': { name: 'Joka', lines: ['Purple'], id: 'JOK' }, 'THR': { name: 'Thakurpukur', lines: ['Purple'], id: 'THR' }, 'SKH': { name: 'Sakherbazar', lines: ['Purple'], id: 'SKH' }, 'BHL': { name: 'Behala Chowrasta', lines: ['Purple'], id: 'BHL' }, 'BTL': { name: 'Behala Bazar', lines: ['Purple'], id: 'BTL' }, 'TAR': { name: 'Taratala', lines: ['Purple'], id: 'TAR' }, 'MJT': { name: 'Majerhat', lines: ['Purple'], id: 'MJT', interchange: true } };
+        const lines = { 'Blue': { name: 'Blue Line (North-South)', color: '#007FFF', stations: ['DAK', 'BAR', 'NOM', 'DUM', 'BEL', 'SHY', 'SHO', 'GIR', 'MGT', 'CST', 'CHD', 'ESP', 'PAR', 'MAI', 'NET', 'JBP', 'KAL', 'RBS', 'MAH', 'NKT', 'MST', 'GIT', 'KSB'], distances: [1.5, 1.2, 1.0, 1.1, 0.9, 1.0, 0.8, 1.2, 1.0, 0.9, 1.1, 0.7, 1.0, 0.8, 1.1, 0.9, 1.3, 1.0, 1.2, 1.0, 1.1, 1.4] }, 'Green': { name: 'Green Line (East-West)', color: '#008000', stations: ['SLS', 'KAR', 'CNT', 'CTY', 'BNG', 'SLS2', 'PHU', 'SDL', 'ESP', 'MAHAK', 'HWH', 'HOW'], distances: [1.1, 1.0, 0.9, 1.2, 1.0, 1.1, 1.3, 1.5, 1.8, 1.0, 1.1] }, 'Purple': { name: 'Purple Line (Joka-Esplanade)', color: '#800080', stations: ['JOK', 'THR', 'SKH', 'BHL', 'BTL', 'TAR', 'MJT', 'KSB', 'ESP'], distances: [1.3, 1.1, 1.0, 0.9, 1.2, 1.4, 1.5, 8.0] } };
+        const interchanges = { 'ESP': finalStations['ESP'], 'KSB': finalStations['KSB'], 'SDL': finalStations['SDL'], 'MJT': finalStations['MJT'] };
+        const AVG_TIME_PER_SEGMENT = 2; const INTERCHANGE_TIME_PENALTY = 5;
+        function populateDropdowns() { const sourceSelect = document.getElementById('source'); const destinationSelect = document.getElementById('destination'); sourceSelect.innerHTML = '<option value="">-- Select Source --</option>'; destinationSelect.innerHTML = '<option value="">-- Select Destination --</option>'; const sortedStationEntries = Object.entries(finalStations).sort(([, a], [, b]) => a.name.localeCompare(b.name)); sortedStationEntries.forEach(([id, station]) => { const sourceOption = document.createElement('option'); sourceOption.value = id; sourceOption.textContent = `${station.name} (${station.lines.join('/')})`; const destOption = sourceOption.cloneNode(true); sourceSelect.appendChild(sourceOption); destinationSelect.appendChild(destOption); }); }
+        function getStation(stationId) { return finalStations[stationId]; }
+        function findRoute(sourceId, destId) { const sourceStation = getStation(sourceId); const destStation = getStation(destId); if (!sourceStation || !destStation) return { error: "Invalid station selection." }; if (sourceId === destId) return { error: "Source and Destination cannot be the same." }; let bestRoute = null; const commonLines = sourceStation.lines.filter(line => destStation.lines.includes(line)); for (const lineId of commonLines) { const route = calculateDirectRoute(sourceId, destId, lineId); if (route && route.stations && route.stations.length > 0) { if (!bestRoute || route.stations.length < bestRoute.stations.length) { bestRoute = route; } } } for (const interchangeId in interchanges) { const interchangeStation = interchanges[interchangeId]; const sourceLinesAtInterchange = sourceStation.lines.filter(sl => interchangeStation.lines.includes(sl)); const destLinesAtInterchange = destStation.lines.filter(dl => interchangeStation.lines.includes(dl)); for (const sourceLine of sourceLinesAtInterchange) { for (const destLine of destLinesAtInterchange) { if (sourceLine === destLine && bestRoute !== null) continue; const path1 = calculateDirectRoute(sourceId, interchangeId, sourceLine); const path2 = calculateDirectRoute(interchangeId, destId, destLine); if (path1 && path2 && path1.stations && path1.stations.length > 0 && path2.stations && path2.stations.length > 0) { const combinedStations = [...path1.stations, ...path2.stations.slice(1)]; const totalDistance = path1.distance + path2.distance; const totalTime = path1.time + path2.time + INTERCHANGE_TIME_PENALTY; const route = { source: sourceId, destination: destId, stations: combinedStations, lines: [sourceLine, destLine], interchange: { stationId: interchangeId, stationName: interchangeStation.name, fromLine: sourceLine, toLine: destLine }, distance: totalDistance, time: totalTime, fare: calculateFare(totalDistance), pathSegments: [path1, path2] }; if (!bestRoute || route.stations.length < bestRoute.stations.length) { bestRoute = route; } } } } } if (bestRoute) { bestRoute.stations = bestRoute.stations.map((stationId, index) => { let line = ''; if (bestRoute.interchange) { const pathInterchangeIndex = bestRoute.stations.findIndex(id => id === bestRoute.interchange.stationId); line = (index <= pathInterchangeIndex) ? bestRoute.lines[0] : bestRoute.lines[1]; } else { line = bestRoute.lines[0]; } const stationData = getStation(stationId); const lineData = lines[line]; if (!lineData || !lineData.stations.includes(stationId)) { line = stationData.lines.find(l => lines[l]?.stations.includes(stationId)) || stationData.lines[0]; } return { id: stationId, name: stationData.name, line: line }; }); return bestRoute; } else { return { error: "Could not find a route. Please check station selections or network connectivity." }; } }
+        function calculateDirectRoute(startId, endId, lineId) { const line = lines[lineId]; if (!line) return null; const startIndex = line.stations.indexOf(startId); const endIndex = line.stations.indexOf(endId); if (startIndex === -1 || endIndex === -1) { return null; } if (startIndex === endIndex) { return { source: startId, destination: endId, stations: [startId], lines: [lineId], interchange: null, distance: 0, time: 0, fare: calculateFare(0), lineId: lineId }; } const pathStations = []; let distance = 0; let numberOfSegments = 0; const direction = startIndex < endIndex ? 1 : -1; for (let i = startIndex; i !== endIndex; i += direction) { pathStations.push(line.stations[i]); numberOfSegments++; const segmentIndex = direction === 1 ? i : i - 1; if (segmentIndex >= 0 && segmentIndex < line.distances.length) { distance += line.distances[segmentIndex]; } else { distance += 1.0; } } pathStations.push(line.stations[endIndex]); if (pathStations.length <= 1 && startId !== endId) { return null; } const time = numberOfSegments * AVG_TIME_PER_SEGMENT; return { source: startId, destination: endId, stations: pathStations, lines: [lineId], interchange: null, distance: distance, time: time, fare: calculateFare(distance), lineId: lineId }; }
+        function calculateFare(distanceInKm) { if (distanceInKm <= 2) return 5; if (distanceInKm <= 5) return 10; if (distanceInKm <= 10) return 15; if (distanceInKm <= 20) return 20; return 25; }
+        function getTerminusName(lineId, fromStationId, toStationId) { let lineData = lines[lineId]; if (!lineData) { return getStation(toStationId)?.name || 'Unknown Destination'; } const stations = lineData.stations; const fromIdx = stations.indexOf(fromStationId); const toIdx = stations.indexOf(toStationId); if (toIdx === -1) { if (fromIdx !== -1) { return (fromIdx < stations.length / 2) ? getStation(stations[stations.length - 1]).name : getStation(stations[0]).name; } else { return getStation(toStationId)?.name || 'Designated Destination'; } } if (fromIdx !== -1) { if (toIdx > fromIdx) { return getStation(stations[stations.length - 1]).name; } else if (toIdx < fromIdx) { return getStation(stations[0]).name; } else { return getStation(toStationId).name; } } else { return getStation(stations[stations.length - 1]).name; } }
+        function displayResults(route) { const resultsDiv = document.getElementById('results'); if (route.error) { resultsDiv.innerHTML = `<h2>Error</h2><p>${route.error}</p>`; drawVisualRoute(null); return; } let html = `<h2>Route Found!</h2>`; html += `<p><strong>From:</strong> ${getStation(route.source).name}</p>`; html += `<p><strong>To:</strong> ${getStation(route.destination).name}</p>`; html += `<p><strong>Distance:</strong> ~${route.distance.toFixed(1)} km</p>`; html += `<p><strong>Estimated Time:</strong> ~${route.time} minutes</p>`; html += `<p><strong>Estimated Fare:</strong> ₹${route.fare} (Approx.)</p>`; html += `<p><strong>Stations:</strong> ${route.stations.length -1} stops</p>`; if (route.interchange) { const interchangeStation = getStation(route.interchange.stationId); const fromLineInfo = lines[route.interchange.fromLine]; const toLineInfo = lines[route.interchange.toLine]; const finalDestinationId = route.destination; const terminusName = getTerminusName(route.interchange.toLine, route.interchange.stationId, finalDestinationId); const direction = `towards ${terminusName}`; html += `<div class="interchange-info">`; html += `<p><strong>Interchange Required at ${interchangeStation.name}</strong></p>`; html += `<p>1. Travel on the <strong>${fromLineInfo.name}</strong> to ${interchangeStation.name}.</p>`; html += `<p>2. Alight at ${interchangeStation.name} and follow signs for the <strong>${toLineInfo.name}</strong>.</p>`; html += `<p>3. Board the <strong>${toLineInfo.name}</strong> metro going <strong>${direction}</strong>.</p>`; html += `<p>(Platform numbers vary, please check signs at the station).</p>`; html += `</div>`; } else { const lineInfo = lines[route.lines[0]]; html += `<p><strong>Travel on the ${lineInfo.name}</strong>.</p>`; } resultsDiv.innerHTML = html; drawVisualRoute(route); }
+        function clearVisualRoute() { const visualContainer = document.getElementById('route-visual'); if (visualContainer) { visualContainer.innerHTML = ''; } }
+        function addVisualPlaceholder() { const visualContainer = document.getElementById('route-visual'); if (!visualContainer) return; clearVisualRoute(); const p = document.createElement('p'); p.className = 'placeholder-text'; p.textContent = 'Select a route to see visualization.'; visualContainer.appendChild(p); }
+        function drawVisualRoute(route) { const visualContainer = document.getElementById('route-visual'); if (!visualContainer) { return; } clearVisualRoute(); if (!route || route.error || !Array.isArray(route.stations) || route.stations.length === 0) { addVisualPlaceholder(); return; } const routeLineDiv = document.createElement('div'); routeLineDiv.className = 'route-line'; try { route.stations.forEach((stationInfo, index) => { const stationDiv = document.createElement('div'); stationDiv.className = `station-point`; const circleDiv = document.createElement('div'); circleDiv.className = `station-circle`; const nameDiv = document.createElement('div'); nameDiv.className = 'station-name'; nameDiv.textContent = stationInfo?.name ?? 'Error'; if (stationInfo?.line) { stationDiv.classList.add(stationInfo.line); } if (route.interchange && stationInfo?.id === route.interchange.stationId) { stationDiv.classList.add('interchange'); const nextStationInfo = route.stations[index + 1]; if (nextStationInfo && nextStationInfo.line) { if (stationInfo.line) stationDiv.classList.remove(stationInfo.line); stationDiv.classList.add(nextStationInfo.line); } } stationDiv.appendChild(circleDiv); stationDiv.appendChild(nameDiv); routeLineDiv.appendChild(stationDiv); }); visualContainer.appendChild(routeLineDiv); } catch (error) { addVisualPlaceholder(); } }
+        
+        // --- UPDATED Event Listener ---
+        document.addEventListener('DOMContentLoaded', () => {
+            populateDropdowns();
+            addVisualPlaceholder();
+            document.getElementById('findRouteBtn').addEventListener('click', () => { const sourceId = document.getElementById('source').value; const destId = document.getElementById('destination').value; const resultsDiv = document.getElementById('results'); if (!sourceId || !destId) { resultsDiv.innerHTML = `<h2>Information</h2><p>Please select both source and destination stations.</p>`; drawVisualRoute(null); return; } if (sourceId === destId) { resultsDiv.innerHTML = `<h2>Information</h2><p>Source and Destination cannot be the same.</p>`; drawVisualRoute(null); return; } const routeResult = findRoute(sourceId, destId); displayResults(routeResult); });
+            
+        });
+
+    </script>
+
+</body>
+</html>

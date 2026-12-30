@@ -1,0 +1,111 @@
+<svg width="800" height="400" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ecoSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#10B981;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#ECFDF5;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="greenTrain" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#059669;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#10B981;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="solarPanel" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#1E40AF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3B82F6;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Sky background -->
+  <rect width="800" height="400" fill="url(#ecoSky)"/>
+  
+  <!-- Green hills -->
+  <path d="M 0 300 Q 200 250 400 280 Q 600 250 800 300 L 800 400 L 0 400 Z" fill="#22C55E"/>
+  <path d="M 0 320 Q 150 280 300 300 Q 500 270 800 320 L 800 400 L 0 400 Z" fill="#16A34A"/>
+  
+  <!-- Trees -->
+  <circle cx="100" cy="280" r="25" fill="#15803D"/>
+  <rect x="95" y="280" width="10" height="30" fill="#92400E"/>
+  
+  <circle cx="200" cy="290" r="20" fill="#15803D"/>
+  <rect x="195" y="290" width="10" height="25" fill="#92400E"/>
+  
+  <circle cx="650" cy="285" r="30" fill="#15803D"/>
+  <rect x="645" y="285" width="10" height="35" fill="#92400E"/>
+  
+  <circle cx="750" cy="295" r="22" fill="#15803D"/>
+  <rect x="745" y="295" width="10" height="28" fill="#92400E"/>
+  
+  <!-- Solar panels on station roof -->
+  <rect x="300" y="180" width="200" height="80" fill="#E5E7EB"/>
+  <rect x="310" y="190" width="30" height="20" fill="url(#solarPanel)"/>
+  <rect x="350" y="190" width="30" height="20" fill="url(#solarPanel)"/>
+  <rect x="390" y="190" width="30" height="20" fill="url(#solarPanel)"/>
+  <rect x="430" y="190" width="30" height="20" fill="url(#solarPanel)"/>
+  <rect x="470" y="190" width="30" height="20" fill="url(#solarPanel)"/>
+  
+  <rect x="310" y="220" width="30" height="20" fill="url(#solarPanel)"/>
+  <rect x="350" y="220" width="30" height="20" fill="url(#solarPanel)"/>
+  <rect x="390" y="220" width="30" height="20" fill="url(#solarPanel)"/>
+  <rect x="430" y="220" width="30" height="20" fill="url(#solarPanel)"/>
+  <rect x="470" y="220" width="30" height="20" fill="url(#solarPanel)"/>
+  
+  <!-- Wind turbines in background -->
+  <line x1="150" y1="150" x2="150" y2="250" stroke="#6B7280" stroke-width="4"/>
+  <line x1="140" y1="140" x2="160" y2="160" stroke="#6B7280" stroke-width="3"/>
+  <line x1="160" y1="140" x2="140" y2="160" stroke="#6B7280" stroke-width="3"/>
+  <line x1="150" y1="130" x2="150" y2="170" stroke="#6B7280" stroke-width="3"/>
+  
+  <line x1="600" y1="120" x2="600" y2="220" stroke="#6B7280" stroke-width="4"/>
+  <line x1="590" y1="110" x2="610" y2="130" stroke="#6B7280" stroke-width="3"/>
+  <line x1="610" y1="110" x2="590" y2="130" stroke="#6B7280" stroke-width="3"/>
+  <line x1="600" y1="100" x2="600" y2="140" stroke="#6B7280" stroke-width="3"/>
+  
+  <!-- Electric metro train -->
+  <rect x="200" y="260" width="250" height="30" rx="15" fill="url(#greenTrain)"/>
+  
+  <!-- Train windows -->
+  <rect x="220" y="268" width="20" height="14" rx="2" fill="#F0FDF4"/>
+  <rect x="250" y="268" width="20" height="14" rx="2" fill="#F0FDF4"/>
+  <rect x="280" y="268" width="20" height="14" rx="2" fill="#F0FDF4"/>
+  <rect x="310" y="268" width="20" height="14" rx="2" fill="#F0FDF4"/>
+  <rect x="340" y="268" width="20" height="14" rx="2" fill="#F0FDF4"/>
+  <rect x="370" y="268" width="20" height="14" rx="2" fill="#F0FDF4"/>
+  <rect x="400" y="268" width="20" height="14" rx="2" fill="#F0FDF4"/>
+  
+  <!-- Electric symbol on train -->
+  <circle cx="430" cy="275" r="8" fill="#FEF3C7"/>
+  <text x="430" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#059669">⚡</text>
+  
+  <!-- Track -->
+  <rect x="0" y="290" width="800" height="6" fill="#4B5563"/>
+  
+  <!-- CO2 reduction visualization -->
+  <g opacity="0.7">
+    <circle cx="100" cy="100" r="15" fill="#EF4444"/>
+    <text x="100" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF">CO₂</text>
+    <line x1="115" y1="100" x2="135" y2="100" stroke="#EF4444" stroke-width="2"/>
+    <line x1="125" y1="90" x2="125" y2="110" stroke="#EF4444" stroke-width="2"/>
+    
+    <circle cx="150" cy="100" r="20" fill="#10B981"/>
+    <text x="150" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#FFFFFF">🌱</text>
+  </g>
+  
+  <!-- Green energy indicators -->
+  <circle cx="50" cy="50" r="8" fill="#FCD34D"/>
+  <text x="50" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-size="12">☀️</text>
+  
+  <circle cx="750" cy="60" r="8" fill="#60A5FA"/>
+  <text x="750" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="12">💨</text>
+  
+  <!-- Recycling symbol -->
+  <g transform="translate(700, 300)">
+    <path d="M -10 -5 L 0 -15 L 10 -5 L 5 -5 L 5 5 L 10 5 L 0 15 L -10 5 L -5 5 L -5 -5 Z" fill="#10B981"/>
+  </g>
+  
+  <!-- Title -->
+  <text x="400" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#065F46">
+    Sustainable Metro Systems
+  </text>
+  <text x="400" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#047857">
+    Environmental Impact & Green Transportation
+  </text>
+</svg>

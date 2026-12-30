@@ -1,0 +1,70 @@
+Rail Metro - Find Metro Routes, Fares, Maps & Station Info
+Search rail metro routes, fares, timings & real-time directions across India. Delhi, Mumbai, Bangalore & 18 more cities. View route maps, distances and station info.
+General Information
+- [RailMetro](https://railmetro.com/): A comprehensive platform for finding metro routes, fares, timings, and real-time directions across various cities in India.
+- [Routes](https://railmetro.com/metro-routes): Detailed information on metro routes available in different cities, including route maps and distances.
+- [Maps](https://railmetro.com/metro-maps): Access to various metro maps for cities across India, helping users navigate the metro systems effectively.
+- [Blog](https://railmetro.com/blog): Articles and updates related to metro services, travel tips, and city-specific information.
+- [About](https://railmetro.com/about): Information about the RailMetro service, its purpose, and how it assists commuters.
+City-Specific Metro Information
+### Delhi Metro
+- [Delhi Metro](https://railmetro.com/delhi): Information on the Delhi Metro system, including routes, fares, and station details.
+- [View Delhi Metro Route Map - RailMetro](https://railmetro.com/delhi/map): Access to the interactive route map for the Delhi Metro.
+### Mumbai Metro
+- [Mumbai Metro](https://railmetro.com/mumbai): Overview of the Mumbai Metro, including routes, fares, and station information.
+- [View Mumbai Metro Route Map - RailMetro](https://railmetro.com/mumbai/map): Access to the interactive route map for the Mumbai Metro.
+### Bangalore Metro
+- [Bangalore Metro](https://railmetro.com/bangalore): Details on the Bangalore Metro system, including routes and station information.
+- [View Bangalore Metro Route Map - RailMetro](https://railmetro.com/bangalore/map): Access to the interactive route map for the Bangalore Metro.
+### Hyderabad Metro
+- [Hyderabad Metro](https://railmetro.com/hyderabad): Information regarding the Hyderabad Metro, including routes and fares.
+- [View Hyderabad Metro Route Map - RailMetro](https://railmetro.com/hyderabad/map): Access to the interactive route map for the Hyderabad Metro.
+### Kolkata Metro
+- [Kolkata Metro](https://railmetro.com/kolkata): Overview of the Kolkata Metro system, including routes and station details.
+- [View Kolkata Metro Route Map - RailMetro](https://railmetro.com/kolkata/map): Access to the interactive route map for the Kolkata Metro.
+### Chennai Metro
+- [Chennai Metro](https://railmetro.com/chennai): Information on the Chennai Metro, including routes and station specifics.
+- [View Chennai Metro Route Map - RailMetro](https://railmetro.com/chennai/map): Access to the interactive route map for the Chennai Metro.
+### Kochi Metro
+- [Kochi Metro](https://railmetro.com/kochi): Overview of the Kochi Metro system, including routes and station information.
+- [View Kochi Metro Route Map - RailMetro](https://railmetro.com/kochi/map): Access to the interactive route map for the Kochi Metro.
+### Jaipur Metro
+- [Jaipur Metro](https://railmetro.com/jaipur): Information on the Jaipur Metro system, including routes and station details.
+- [View Jaipur Metro Route Map - RailMetro](https://railmetro.com/jaipur/map): Access to the interactive route map for the Jaipur Metro.
+### Lucknow Metro
+- [Lucknow Metro](https://railmetro.com/lucknow): Overview of the Lucknow Metro system, including routes and fares.
+- [View Lucknow Metro Route Map - RailMetro](https://railmetro.com/lucknow/map): Access to the interactive route map for the Lucknow Metro.
+### Ahmedabad Metro
+- [Ahmedabad Metro](https://railmetro.com/ahmedabad): Information regarding the Ahmedabad Metro, including routes and station specifics.
+- [View Ahmedabad Metro Route Map - RailMetro](https://railmetro.com/ahmedabad/map): Access to the interactive route map for the Ahmedabad Metro.
+### Pune Metro
+- [Pune Metro](https://railmetro.com/pune): Overview of the Pune Metro system, including routes and station information.
+- [View Pune Metro Route Map - RailMetro](https://railmetro.com/pune/map): Access to the interactive route map for the Pune Metro.
+### Nagpur Metro
+- [Nagpur Metro](https://railmetro.com/nagpur): Information on the Nagpur Metro system, including routes and station details.
+- [View Nagpur Metro Route Map - RailMetro](https://railmetro.com/nagpur/map): Access to the interactive route map for the Nagpur Metro.
+### Kanpur Metro
+- [Kanpur Metro](https://railmetro.com/kanpur): Overview of the Kanpur Metro system, including routes and fares.
+- [View Kanpur Metro Route Map - RailMetro](https://railmetro.com/kanpur/map): Access to the interactive route map for the Kanpur Metro.
+### Patna Metro
+- [Patna Metro](https://railmetro.com/patna): Information regarding the Patna Metro, including routes and station specifics.
+- [View Patna Metro Route Map - RailMetro](https://railmetro.com/patna/map): Access to the interactive route map for the Patna Metro.
+### Agra Metro
+- [Agra Metro](https://railmetro.com/agra): Overview of the Agra Metro system, including routes and station information.
+- [View Agra Metro Route Map - RailMetro](https://railmetro.com/agra/map): Access to the interactive route map for the Agra Metro.
+### Noida Metro
+- [Noida Metro](https://railmetro.com/noida): Information on the Noida Metro system, including routes and station details.
+- [View Noida Metro Route Map - RailMetro](https://railmetro.com/noida/map): Access to the interactive route map for the Noida Metro.
+### Surat Metro
+- [Surat Metro](https://railmetro.com/surat): Overview of the Surat Metro system, including routes and fares.
+- [View Surat Metro Route Map - RailMetro](https://railmetro.com/surat/map): Access to the interactive route map for the Surat Metro.
+### Bhopal Metro
+- [Bhopal Metro](https://railmetro.com/bhopal): Information regarding the Bhopal Metro, including routes and station specifics.
+- [View Bhopal Metro Route Map - RailMetro](https://railmetro.com/bhopal/map): Access to the interactive route map for the Bhopal Metro.
+Additional Information
+- [Sitemap 1](https://railmetro.com/sitemap.xml): Get all main and station pages in sitemap 1.
+- [Sitemap 2](https://railmetro.com/sitemap2.xml): Get all 18 cities metro route pages in sitemap 2.
+- [Contact Us](https://railmetro.com/contact): Reach out for inquiries or support related to RailMetro services.
+- [Disclaimer](https://railmetro.com/disclaimer): Important disclaimers regarding the use of the RailMetro service.
+- [Privacy Policy](https://railmetro.com/privacy): Information on how user data is handled and protected.
+- [Terms & Conditions](https://railmetro.com/terms): The terms and conditions governing the use of RailMetro services.
